@@ -53,6 +53,7 @@ Two structural bugs in the 2017 study explain why the original proportion test a
 - Original 2017 paper: [archived-2017-mcgill/main.pdf](./archived-2017-mcgill/main.pdf)
 - 2017 paper and MATLAB audit (Korean): [docs/critique-2017.md](./docs/critique-2017.md)
 - 2026 empirical revalidation report (Korean): [docs/revalidation-2026.md](./docs/revalidation-2026.md)
+- 2017 to 2026 systems retrospective and scaling breakdown (Korean): [docs/retrospective-2017-2026.md](./docs/retrospective-2017-2026.md)
 
 ## Usage and commands
 
@@ -61,6 +62,7 @@ Two structural bugs in the 2017 study explain why the original proportion test a
 | `just ingest` | Download up to 2,200 U.S. common stocks (resumable via SQLite) |
 | `just analyze` | Run DuckDB OLAP queries, Monte Carlo proof, and regime tests |
 | `just plot` | Render all four figures under `reports/figures/` |
+| `just benchmark` | Run systems scaling benchmark (algorithm, storage, threads) |
 | `just status` | Inspect SQLite catalog counts and Parquet dataset size |
 | `just verify-archive` | Check `archived-2017-mcgill/SHA256SUMS` and tag `archive-2017-original` |
 | `just check` | Run `ruff`, `pytest`, and archive integrity verification |

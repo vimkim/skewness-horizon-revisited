@@ -24,6 +24,10 @@ analyze:
 plot:
     uv run skewness-horizon plot
 
+# Run systems scaling benchmark and render breakdown chart
+benchmark:
+    uv run skewness-horizon benchmark
+
 # Run OLAP analysis and regenerate all figures
 reproduce:
     uv run skewness-horizon analyze

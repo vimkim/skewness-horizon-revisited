@@ -1,0 +1,102 @@
+{
+  "dataset": {
+    "rows": 12906385,
+    "firms": 2192,
+    "parquet_mb": 88.7,
+    "baseline_2017_matlab_sec": 8430.0
+  },
+  "algorithm_onf_vs_on": {
+    "rows": 12906385,
+    "firms": 2192,
+    "probes_timed": 20,
+    "probe_total_matches": 124091,
+    "full_scan_per_firm_ms": 74.8008,
+    "projected_onf_all_firms_sec": 163.963,
+    "projected_onf_2017_scale_sec": 280.517,
+    "pandas_factorize_on_sec": 0.2268,
+    "duckdb_group_by_1t_sec": 0.0369,
+    "speedup_factorize_vs_onf": 722.8,
+    "codes_checksum": 0
+  },
+  "storage_csv_vs_parquet": {
+    "parquet_mb": 88.7,
+    "csv_mb": 495.41,
+    "compression_ratio_x": 5.59,
+    "pandas_read_csv_sec": 0.1806,
+    "duckdb_read_csv_1t_sec": 0.5946,
+    "duckdb_read_parquet_1t_sec": 0.0965,
+    "duckdb_read_csv_max_t_sec": 0.0912,
+    "duckdb_read_parquet_max_t_sec": 0.0148
+  },
+  "execution_loop_vs_vectorized": {
+    "python_loop_rows_measured": 1000000,
+    "python_loop_measured_sec": 0.0429,
+    "python_loop_projected_full_sec": 0.5537,
+    "numpy_vectorized_full_sec": 0.0679,
+    "duckdb_sql_lag_1t_full_sec": 0.923,
+    "speedup_numpy_vs_py_loop": 8.2,
+    "checksum": -1.180233
+  },
+  "duckdb_thread_scaling": [
+    {
+      "threads": 1,
+      "load_sec": 0.3349,
+      "returns_regimes_sec": 1.0909,
+      "horizons_sec": 2.927,
+      "total_olap_sec": 4.3529,
+      "speedup_vs_1t": 1.0,
+      "parallel_efficiency_pct": 100.0,
+      "speedup_vs_2017_matlab_x": 1936.7
+    },
+    {
+      "threads": 2,
+      "load_sec": 0.1616,
+      "returns_regimes_sec": 0.4998,
+      "horizons_sec": 2.0267,
+      "total_olap_sec": 2.6896,
+      "speedup_vs_1t": 1.62,
+      "parallel_efficiency_pct": 80.9,
+      "speedup_vs_2017_matlab_x": 3134.3
+    },
+    {
+      "threads": 4,
+      "load_sec": 0.0796,
+      "returns_regimes_sec": 0.2898,
+      "horizons_sec": 0.7024,
+      "total_olap_sec": 1.0718,
+      "speedup_vs_1t": 4.06,
+      "parallel_efficiency_pct": 101.5,
+      "speedup_vs_2017_matlab_x": 7865.4
+    },
+    {
+      "threads": 8,
+      "load_sec": 0.0456,
+      "returns_regimes_sec": 0.1931,
+      "horizons_sec": 0.4878,
+      "total_olap_sec": 0.727,
+      "speedup_vs_1t": 5.99,
+      "parallel_efficiency_pct": 74.8,
+      "speedup_vs_2017_matlab_x": 11594.9
+    },
+    {
+      "threads": 16,
+      "load_sec": 0.0369,
+      "returns_regimes_sec": 0.2268,
+      "horizons_sec": 0.4896,
+      "total_olap_sec": 0.7534,
+      "speedup_vs_1t": 5.78,
+      "parallel_efficiency_pct": 36.1,
+      "speedup_vs_2017_matlab_x": 11190.0
+    },
+    {
+      "threads": 24,
+      "load_sec": 0.0398,
+      "returns_regimes_sec": 0.2703,
+      "horizons_sec": 0.5099,
+      "total_olap_sec": 0.8175,
+      "speedup_vs_1t": 5.32,
+      "parallel_efficiency_pct": 22.2,
+      "speedup_vs_2017_matlab_x": 10311.5
+    }
+  ]
+}

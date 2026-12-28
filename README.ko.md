@@ -53,6 +53,7 @@ just reproduce
 - 2017년 원본 논문 PDF: [archived-2017-mcgill/main.pdf](./archived-2017-mcgill/main.pdf)
 - 2017년 논문·코드 정밀 지적 리포트: [docs/critique-2017.md](./docs/critique-2017.md)
 - 2026년 유효성 재검증 리포트: [docs/revalidation-2026.md](./docs/revalidation-2026.md)
+- 2017~2026년 시스템 개발자 회고록 및 성능 분해 벤치마크: [docs/retrospective-2017-2026.md](./docs/retrospective-2017-2026.md)
 
 ## 사용법과 명령어
 
@@ -61,6 +62,7 @@ just reproduce
 | `just ingest` | 상위 2,200개 미국 보통주 일봉 수집 (SQLite 기반 이어받기 지원) |
 | `just analyze` | DuckDB OLAP 집계, 몬테카를로 증명, 변동성 국면 분석 실행 |
 | `just plot` | `reports/figures/` 아래 4개 검증 그래프 생성 |
+| `just benchmark` | 알고리즘·스토리지·스레드 스케일링 벤치마크 실행 |
 | `just status` | SQLite 카탈로그 종목 수와 Parquet 데이터 크기 조회 |
 | `just verify-archive` | `archived-2017-mcgill/SHA256SUMS`와 `archive-2017-original` 태그 검증 |
 | `just check` | `ruff` 린트, `pytest` 테스트, 아카이브 무결성 일괄 검사 |

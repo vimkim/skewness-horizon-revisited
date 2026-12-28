@@ -8,6 +8,7 @@ import logging
 import sys
 from pathlib import Path
 
+from .benchmark import plot_systems_benchmark, run_systems_benchmark
 from .config import Paths
 from .ingest import discover_us_common_stocks, ingest_prices
 from .olap import run_full_analysis
@@ -42,6 +43,7 @@ def _build_parser() -> argparse.ArgumentParser:
     p_analyze.add_argument("--bootstrap-iters", type=int, default=400, help="Bootstrap iterations.")
 
     sub.add_parser("plot", help="Render 2026 verification figures into reports/figures/.")
+    sub.add_parser("benchmark", help="Run systems scaling benchmark and render breakdown chart.")
     sub.add_parser("status", help="Show SQLite catalog and Parquet OLAP status.")
     return parser
 
@@ -80,6 +82,17 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "plot":
         files = generate_all_plots(paths)
         print(json.dumps({"figures": [str(p) for p in files]}, indent=2))
+        return 0
+
+    if args.command == "benchmark":
+        report = run_systems_benchmark(paths)
+        fig_path = plot_systems_benchmark(paths)
+        print(
+            json.dumps(
+                {"benchmark_json": str(paths.benchmark_json), "figure": str(fig_path), **report},
+                indent=2,
+            )
+        )
         return 0
 
     if args.command == "status":

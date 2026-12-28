@@ -59,6 +59,10 @@ class Paths:
     def results_json(self) -> Path:
         return self.reports_dir / "results_2026.json"
 
+    @property
+    def benchmark_json(self) -> Path:
+        return self.reports_dir / "benchmark_2026.json"
+
     def ensure_dirs(self) -> None:
         """Create writable runtime directories if they do not exist."""
         self.oltp_db.parent.mkdir(parents=True, exist_ok=True)

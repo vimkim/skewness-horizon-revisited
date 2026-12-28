@@ -162,7 +162,7 @@ def _plot_fig2_sampling_trap(results: dict[str, Any], out_path: Path) -> None:
 
     ax.set_xticks(x)
     ax.set_xticklabels(labels)
-    ax.set_ylim(0, 68)
+    ax.set_ylim(0, 118)
     ax.set_ylabel("Firms with |short skew| >= |long skew| (%)", fontsize=10.5, color=INK_BODY)
     ax.set_title(
         "The Sampling-Noise Trap: Even True i.i.d. Returns Fail the 2017 >50% Test",
@@ -230,6 +230,7 @@ def _plot_fig3_log_vs_simple(results: dict[str, Any], out_path: Path) -> None:
     ax1.set_xscale("log", base=2)
     ax1.set_xticks([1, 2, 4, 8, 16, 32, 64, 128, 256, 512])
     ax1.set_xticklabels(["1", "2", "4", "8", "16", "32", "64", "128", "256", "512"])
+    ax1.set_ylim(0, 0.74)
     ax1.set_xlabel("Investment horizon (trading days, log2 scale)", fontsize=10, color=INK_BODY)
     ax1.set_ylabel("Cross-sectional median |unbiased skewness|", fontsize=10, color=INK_BODY)
     slope = cohort["log_overlapping"]["log2_decay_slope_1_to_256d"]
@@ -279,6 +280,7 @@ def _plot_fig3_log_vs_simple(results: dict[str, Any], out_path: Path) -> None:
     ax2.set_xscale("log", base=2)
     ax2.set_xticks([1, 2, 4, 8, 16, 32, 64, 128, 256, 512])
     ax2.set_xticklabels(["1", "2", "4", "8", "16", "32", "64", "128", "256", "512"])
+    ax2.set_ylim(-0.65, 2.1)
     ax2.set_xlabel("Investment horizon (trading days, log2 scale)", fontsize=10, color=INK_BODY)
     ax2.set_ylabel("Cross-sectional signed skewness", fontsize=10, color=INK_BODY)
     n_cohort = cohort["log_overlapping"]["n_cohort_firms"]
@@ -340,6 +342,7 @@ def _plot_fig4_regimes(results: dict[str, Any], out_path: Path) -> None:
     ax.set_xscale("log", base=2)
     ax.set_xticks([1, 2, 4, 8, 16, 32, 64, 128])
     ax.set_xticklabels(["1", "2", "4", "8", "16", "32", "64", "128"])
+    ax.set_ylim(0, 0.72)
     ax.set_xlabel("Investment horizon in trading days (log2 scale)", fontsize=10.5, color=INK_BODY)
     ax.set_ylabel("Median |unbiased skewness| (non-overlapping)", fontsize=10.5, color=INK_BODY)
     ax.set_title(

@@ -1,0 +1,2620 @@
+{
+  "metadata": {
+    "run_id": "exp-fc0eb5879f80",
+    "dataset_rows": 12906385,
+    "ticker_count": 2192,
+    "min_trade_date": "1962-01-02",
+    "max_trade_date": "2026-12-24",
+    "timings_sec": {
+      "olap_load_sec": 0.1814,
+      "olap_sql_returns_sec": 0.3875,
+      "olap_sql_horizons_sec": 0.4601,
+      "python_stats_sec": 9.3089,
+      "total_sec": 10.3613,
+      "baseline_2017_matlab_sec": 8430.0,
+      "speedup_vs_2017_x": 813.6
+    }
+  },
+  "duckdb_sql_non_overlapping": [
+    {
+      "horizon_days": 1,
+      "n_firms": 2191,
+      "median_abs_skew": 0.39408,
+      "median_signed_skew": -0.195896
+    },
+    {
+      "horizon_days": 2,
+      "n_firms": 2190,
+      "median_abs_skew": 0.383603,
+      "median_signed_skew": -0.212776
+    },
+    {
+      "horizon_days": 4,
+      "n_firms": 2185,
+      "median_abs_skew": 0.40027,
+      "median_signed_skew": -0.280412
+    },
+    {
+      "horizon_days": 8,
+      "n_firms": 2177,
+      "median_abs_skew": 0.477429,
+      "median_signed_skew": -0.369771
+    },
+    {
+      "horizon_days": 16,
+      "n_firms": 2147,
+      "median_abs_skew": 0.489238,
+      "median_signed_skew": -0.407257
+    },
+    {
+      "horizon_days": 32,
+      "n_firms": 2098,
+      "median_abs_skew": 0.490413,
+      "median_signed_skew": -0.37817
+    },
+    {
+      "horizon_days": 64,
+      "n_firms": 2020,
+      "median_abs_skew": 0.492296,
+      "median_signed_skew": -0.362368
+    },
+    {
+      "horizon_days": 128,
+      "n_firms": 1922,
+      "median_abs_skew": 0.482367,
+      "median_signed_skew": -0.3366
+    },
+    {
+      "horizon_days": 256,
+      "n_firms": 1527,
+      "median_abs_skew": 0.455542,
+      "median_signed_skew": -0.207693
+    }
+  ],
+  "replication_2017": {
+    "actual_2017_paper": {
+      "firms_total": 3194,
+      "rows_total": 15153834,
+      "step1_full_pct": {
+        "is1": 51.02,
+        "is2": 46.66,
+        "is3": 44.89,
+        "is4": 43.26
+      },
+      "step2_restricted_pct": {
+        "is1": 48.89,
+        "is2": 44.68,
+        "is3": 43.54,
+        "is4": 41.95
+      }
+    },
+    "code_limit_256d": {
+      "firms_total": 2191,
+      "firms_with_at_least_1_horizon": 2191,
+      "proportions": {
+        "is1": {
+          "hits": 1105,
+          "denom": 2190,
+          "pct": 50.4566,
+          "ci95_pct": [
+            48.3404,
+            52.5717
+          ]
+        },
+        "is2": {
+          "hits": 999,
+          "denom": 2177,
+          "pct": 45.8888,
+          "ci95_pct": [
+            43.7794,
+            48.0094
+          ]
+        },
+        "is3": {
+          "hits": 941,
+          "denom": 2098,
+          "pct": 44.8522,
+          "ci95_pct": [
+            42.7087,
+            47.0102
+          ]
+        },
+        "is4": {
+          "hits": 841,
+          "denom": 1922,
+          "pct": 43.7565,
+          "ci95_pct": [
+            41.5236,
+            46.0085
+          ]
+        }
+      },
+      "curve": [
+        {
+          "horizon_days": 1,
+          "n_firms": 2191,
+          "median_sample_size": 5306,
+          "median_abs_skew": 0.393717,
+          "mean_abs_skew": 1.057299,
+          "median_signed_skew": -0.195846,
+          "mean_signed_skew": -0.267025
+        },
+        {
+          "horizon_days": 2,
+          "n_firms": 2190,
+          "median_sample_size": 2653,
+          "median_abs_skew": 0.382654,
+          "mean_abs_skew": 0.86324,
+          "median_signed_skew": -0.212577,
+          "mean_signed_skew": -0.22673
+        },
+        {
+          "horizon_days": 4,
+          "n_firms": 2185,
+          "median_sample_size": 1327,
+          "median_abs_skew": 0.395828,
+          "mean_abs_skew": 0.781872,
+          "median_signed_skew": -0.277105,
+          "mean_signed_skew": -0.296741
+        },
+        {
+          "horizon_days": 8,
+          "n_firms": 2177,
+          "median_sample_size": 666,
+          "median_abs_skew": 0.472585,
+          "mean_abs_skew": 0.811153,
+          "median_signed_skew": -0.367877,
+          "mean_signed_skew": -0.430685
+        },
+        {
+          "horizon_days": 16,
+          "n_firms": 2147,
+          "median_sample_size": 337,
+          "median_abs_skew": 0.481905,
+          "mean_abs_skew": 0.764851,
+          "median_signed_skew": -0.403418,
+          "mean_signed_skew": -0.462548
+        },
+        {
+          "horizon_days": 32,
+          "n_firms": 2098,
+          "median_sample_size": 175,
+          "median_abs_skew": 0.48104,
+          "mean_abs_skew": 0.715658,
+          "median_signed_skew": -0.372058,
+          "mean_signed_skew": -0.442824
+        },
+        {
+          "horizon_days": 64,
+          "n_firms": 2020,
+          "median_sample_size": 90,
+          "median_abs_skew": 0.478635,
+          "mean_abs_skew": 0.655942,
+          "median_signed_skew": -0.355337,
+          "mean_signed_skew": -0.389384
+        },
+        {
+          "horizon_days": 128,
+          "n_firms": 1922,
+          "median_sample_size": 49,
+          "median_abs_skew": 0.456016,
+          "mean_abs_skew": 0.612237,
+          "median_signed_skew": -0.317805,
+          "mean_signed_skew": -0.32923
+        },
+        {
+          "horizon_days": 256,
+          "n_firms": 1527,
+          "median_sample_size": 29,
+          "median_abs_skew": 0.427147,
+          "mean_abs_skew": 0.547504,
+          "median_signed_skew": -0.195738,
+          "mean_signed_skew": -0.224884
+        }
+      ]
+    },
+    "paper_limit_1024d": {
+      "firms_total": 2191,
+      "firms_with_at_least_1_horizon": 2191,
+      "proportions": {
+        "is1": {
+          "hits": 1083,
+          "denom": 2190,
+          "pct": 49.4521,
+          "ci95_pct": [
+            47.3372,
+            51.5684
+          ]
+        },
+        "is2": {
+          "hits": 1025,
+          "denom": 2177,
+          "pct": 47.0831,
+          "ci95_pct": [
+            44.9685,
+            49.2056
+          ]
+        },
+        "is3": {
+          "hits": 976,
+          "denom": 2098,
+          "pct": 46.5205,
+          "ci95_pct": [
+            44.3685,
+            48.6823
+          ]
+        },
+        "is4": {
+          "hits": 892,
+          "denom": 1922,
+          "pct": 46.41,
+          "ci95_pct": [
+            44.1613,
+            48.6696
+          ]
+        }
+      },
+      "curve": [
+        {
+          "horizon_days": 1,
+          "n_firms": 2191,
+          "median_sample_size": 5306,
+          "median_abs_skew": 0.393717,
+          "mean_abs_skew": 1.057299,
+          "median_signed_skew": -0.195846,
+          "mean_signed_skew": -0.267025
+        },
+        {
+          "horizon_days": 2,
+          "n_firms": 2190,
+          "median_sample_size": 2653,
+          "median_abs_skew": 0.382654,
+          "mean_abs_skew": 0.86324,
+          "median_signed_skew": -0.212577,
+          "mean_signed_skew": -0.22673
+        },
+        {
+          "horizon_days": 4,
+          "n_firms": 2185,
+          "median_sample_size": 1327,
+          "median_abs_skew": 0.395828,
+          "mean_abs_skew": 0.781872,
+          "median_signed_skew": -0.277105,
+          "mean_signed_skew": -0.296741
+        },
+        {
+          "horizon_days": 8,
+          "n_firms": 2177,
+          "median_sample_size": 666,
+          "median_abs_skew": 0.472585,
+          "mean_abs_skew": 0.811153,
+          "median_signed_skew": -0.367877,
+          "mean_signed_skew": -0.430685
+        },
+        {
+          "horizon_days": 16,
+          "n_firms": 2147,
+          "median_sample_size": 337,
+          "median_abs_skew": 0.481905,
+          "mean_abs_skew": 0.764851,
+          "median_signed_skew": -0.403418,
+          "mean_signed_skew": -0.462548
+        },
+        {
+          "horizon_days": 32,
+          "n_firms": 2098,
+          "median_sample_size": 175,
+          "median_abs_skew": 0.48104,
+          "mean_abs_skew": 0.715658,
+          "median_signed_skew": -0.372058,
+          "mean_signed_skew": -0.442824
+        },
+        {
+          "horizon_days": 64,
+          "n_firms": 2020,
+          "median_sample_size": 90,
+          "median_abs_skew": 0.478635,
+          "mean_abs_skew": 0.655942,
+          "median_signed_skew": -0.355337,
+          "mean_signed_skew": -0.389384
+        },
+        {
+          "horizon_days": 128,
+          "n_firms": 1922,
+          "median_sample_size": 49,
+          "median_abs_skew": 0.456016,
+          "mean_abs_skew": 0.612237,
+          "median_signed_skew": -0.317805,
+          "mean_signed_skew": -0.32923
+        },
+        {
+          "horizon_days": 256,
+          "n_firms": 1527,
+          "median_sample_size": 29,
+          "median_abs_skew": 0.427147,
+          "mean_abs_skew": 0.547504,
+          "median_signed_skew": -0.195738,
+          "mean_signed_skew": -0.224884
+        },
+        {
+          "horizon_days": 512,
+          "n_firms": 1122,
+          "median_sample_size": 17,
+          "median_abs_skew": 0.413279,
+          "mean_abs_skew": 0.549984,
+          "median_signed_skew": -0.178858,
+          "mean_signed_skew": -0.215721
+        },
+        {
+          "horizon_days": 1024,
+          "n_firms": 435,
+          "median_sample_size": 11,
+          "median_abs_skew": 0.422973,
+          "mean_abs_skew": 0.545359,
+          "median_signed_skew": -0.095326,
+          "mean_signed_skew": -0.108849
+        }
+      ]
+    }
+  },
+  "monte_carlo_trap": {
+    "n_firms": 2000,
+    "rng_seed": 2026,
+    "worlds": {
+      "iid_normal": {
+        "label": "Pure i.i.d. Normal (gamma1 = 0)",
+        "limit_256d": {
+          "is1": {
+            "hits": 124,
+            "denom": 2000,
+            "pct": 6.2,
+            "ci95_pct": [
+              5.183,
+              7.3476
+            ]
+          },
+          "is2": {
+            "hits": 48,
+            "denom": 1987,
+            "pct": 2.4157,
+            "ci95_pct": [
+              1.7864,
+              3.1902
+            ]
+          },
+          "is3": {
+            "hits": 25,
+            "denom": 1917,
+            "pct": 1.3041,
+            "ci95_pct": [
+              0.8457,
+              1.9192
+            ]
+          },
+          "is4": {
+            "hits": 27,
+            "denom": 1754,
+            "pct": 1.5393,
+            "ci95_pct": [
+              1.0168,
+              2.2318
+            ]
+          }
+        },
+        "limit_1024d": {
+          "is1": {
+            "hits": 101,
+            "denom": 2000,
+            "pct": 5.05,
+            "ci95_pct": [
+              4.1318,
+              6.1026
+            ]
+          },
+          "is2": {
+            "hits": 47,
+            "denom": 1987,
+            "pct": 2.3654,
+            "ci95_pct": [
+              1.743,
+              3.1331
+            ]
+          },
+          "is3": {
+            "hits": 21,
+            "denom": 1917,
+            "pct": 1.0955,
+            "ci95_pct": [
+              0.6794,
+              1.6697
+            ]
+          },
+          "is4": {
+            "hits": 22,
+            "denom": 1754,
+            "pct": 1.2543,
+            "ci95_pct": [
+              0.7877,
+              1.8929
+            ]
+          }
+        },
+        "curve_256d": [
+          {
+            "horizon_days": 1,
+            "n_firms": 2000,
+            "median_sample_size": 5188,
+            "median_abs_skew": 0.024648,
+            "mean_abs_skew": 0.039322,
+            "median_signed_skew": -0.000553,
+            "mean_signed_skew": -0.002197
+          },
+          {
+            "horizon_days": 2,
+            "n_firms": 2000,
+            "median_sample_size": 2593,
+            "median_abs_skew": 0.034581,
+            "mean_abs_skew": 0.054993,
+            "median_signed_skew": -0.000763,
+            "mean_signed_skew": -0.003075
+          },
+          {
+            "horizon_days": 4,
+            "n_firms": 1994,
+            "median_sample_size": 1302,
+            "median_abs_skew": 0.046321,
+            "mean_abs_skew": 0.072065,
+            "median_signed_skew": 0.00064,
+            "mean_signed_skew": 0.001954
+          },
+          {
+            "horizon_days": 8,
+            "n_firms": 1987,
+            "median_sample_size": 655,
+            "median_abs_skew": 0.068906,
+            "mean_abs_skew": 0.104143,
+            "median_signed_skew": 0.001907,
+            "mean_signed_skew": 0.005319
+          },
+          {
+            "horizon_days": 16,
+            "n_firms": 1965,
+            "median_sample_size": 331,
+            "median_abs_skew": 0.089978,
+            "mean_abs_skew": 0.132244,
+            "median_signed_skew": 0.003077,
+            "mean_signed_skew": 0.002198
+          },
+          {
+            "horizon_days": 32,
+            "n_firms": 1917,
+            "median_sample_size": 171,
+            "median_abs_skew": 0.124947,
+            "mean_abs_skew": 0.174903,
+            "median_signed_skew": 0.002849,
+            "mean_signed_skew": 0.001194
+          },
+          {
+            "horizon_days": 64,
+            "n_firms": 1842,
+            "median_sample_size": 89,
+            "median_abs_skew": 0.172443,
+            "mean_abs_skew": 0.225452,
+            "median_signed_skew": -0.002728,
+            "mean_signed_skew": 0.000216
+          },
+          {
+            "horizon_days": 128,
+            "n_firms": 1754,
+            "median_sample_size": 48,
+            "median_abs_skew": 0.223978,
+            "mean_abs_skew": 0.287287,
+            "median_signed_skew": 0.01566,
+            "mean_signed_skew": 0.010141
+          },
+          {
+            "horizon_days": 256,
+            "n_firms": 1374,
+            "median_sample_size": 30,
+            "median_abs_skew": 0.258024,
+            "mean_abs_skew": 0.31861,
+            "median_signed_skew": -0.011104,
+            "mean_signed_skew": -0.005384
+          }
+        ]
+      },
+      "iid_skew_moderate": {
+        "label": "Pure i.i.d. Moderately Skewed (gamma1 ~ -0.78)",
+        "limit_256d": {
+          "is1": {
+            "hits": 1798,
+            "denom": 2000,
+            "pct": 89.9,
+            "ci95_pct": [
+              88.4953,
+              91.1864
+            ]
+          },
+          "is2": {
+            "hits": 1822,
+            "denom": 1987,
+            "pct": 91.696,
+            "ci95_pct": [
+              90.3951,
+              92.8723
+            ]
+          },
+          "is3": {
+            "hits": 1767,
+            "denom": 1917,
+            "pct": 92.1753,
+            "ci95_pct": [
+              90.8813,
+              93.3383
+            ]
+          },
+          "is4": {
+            "hits": 1621,
+            "denom": 1754,
+            "pct": 92.4173,
+            "ci95_pct": [
+              91.0777,
+              93.6129
+            ]
+          }
+        },
+        "limit_1024d": {
+          "is1": {
+            "hits": 1687,
+            "denom": 2000,
+            "pct": 84.35,
+            "ci95_pct": [
+              82.6825,
+              85.9161
+            ]
+          },
+          "is2": {
+            "hits": 1727,
+            "denom": 1987,
+            "pct": 86.9149,
+            "ci95_pct": [
+              85.3524,
+              88.3676
+            ]
+          },
+          "is3": {
+            "hits": 1677,
+            "denom": 1917,
+            "pct": 87.4804,
+            "ci95_pct": [
+              85.9154,
+              88.9298
+            ]
+          },
+          "is4": {
+            "hits": 1535,
+            "denom": 1754,
+            "pct": 87.5143,
+            "ci95_pct": [
+              85.8758,
+              89.026
+            ]
+          }
+        },
+        "curve_256d": [
+          {
+            "horizon_days": 1,
+            "n_firms": 2000,
+            "median_sample_size": 5188,
+            "median_abs_skew": 0.775962,
+            "mean_abs_skew": 0.77334,
+            "median_signed_skew": -0.775962,
+            "mean_signed_skew": -0.772977
+          },
+          {
+            "horizon_days": 2,
+            "n_firms": 2000,
+            "median_sample_size": 2593,
+            "median_abs_skew": 0.549551,
+            "mean_abs_skew": 0.548389,
+            "median_signed_skew": -0.549551,
+            "mean_signed_skew": -0.547587
+          },
+          {
+            "horizon_days": 4,
+            "n_firms": 1994,
+            "median_sample_size": 1302,
+            "median_abs_skew": 0.385028,
+            "mean_abs_skew": 0.387066,
+            "median_signed_skew": -0.384816,
+            "mean_signed_skew": -0.384259
+          },
+          {
+            "horizon_days": 8,
+            "n_firms": 1987,
+            "median_sample_size": 655,
+            "median_abs_skew": 0.267776,
+            "mean_abs_skew": 0.277456,
+            "median_signed_skew": -0.265874,
+            "mean_signed_skew": -0.265236
+          },
+          {
+            "horizon_days": 16,
+            "n_firms": 1965,
+            "median_sample_size": 331,
+            "median_abs_skew": 0.199286,
+            "mean_abs_skew": 0.22045,
+            "median_signed_skew": -0.188486,
+            "mean_signed_skew": -0.188164
+          },
+          {
+            "horizon_days": 32,
+            "n_firms": 1917,
+            "median_sample_size": 171,
+            "median_abs_skew": 0.17049,
+            "mean_abs_skew": 0.214484,
+            "median_signed_skew": -0.126798,
+            "mean_signed_skew": -0.131826
+          },
+          {
+            "horizon_days": 64,
+            "n_firms": 1842,
+            "median_sample_size": 89,
+            "median_abs_skew": 0.18327,
+            "mean_abs_skew": 0.239112,
+            "median_signed_skew": -0.077599,
+            "mean_signed_skew": -0.07998
+          },
+          {
+            "horizon_days": 128,
+            "n_firms": 1754,
+            "median_sample_size": 48,
+            "median_abs_skew": 0.224108,
+            "mean_abs_skew": 0.292432,
+            "median_signed_skew": -0.054407,
+            "mean_signed_skew": -0.057792
+          },
+          {
+            "horizon_days": 256,
+            "n_firms": 1374,
+            "median_sample_size": 30,
+            "median_abs_skew": 0.263293,
+            "mean_abs_skew": 0.326747,
+            "median_signed_skew": -0.030683,
+            "mean_signed_skew": -0.035642
+          }
+        ]
+      },
+      "iid_skew_heavy": {
+        "label": "Pure i.i.d. Heavily Skewed (gamma1 ~ -2.0)",
+        "limit_256d": {
+          "is1": {
+            "hits": 1994,
+            "denom": 2000,
+            "pct": 99.7,
+            "ci95_pct": [
+              99.3482,
+              99.8898
+            ]
+          },
+          "is2": {
+            "hits": 1986,
+            "denom": 1987,
+            "pct": 99.9497,
+            "ci95_pct": [
+              99.7199,
+              99.9987
+            ]
+          },
+          "is3": {
+            "hits": 1917,
+            "denom": 1917,
+            "pct": 100.0,
+            "ci95_pct": [
+              99.8078,
+              100.0
+            ]
+          },
+          "is4": {
+            "hits": 1753,
+            "denom": 1754,
+            "pct": 99.943,
+            "ci95_pct": [
+              99.6828,
+              99.9986
+            ]
+          }
+        },
+        "limit_1024d": {
+          "is1": {
+            "hits": 1992,
+            "denom": 2000,
+            "pct": 99.6,
+            "ci95_pct": [
+              99.2134,
+              99.8272
+            ]
+          },
+          "is2": {
+            "hits": 1986,
+            "denom": 1987,
+            "pct": 99.9497,
+            "ci95_pct": [
+              99.7199,
+              99.9987
+            ]
+          },
+          "is3": {
+            "hits": 1917,
+            "denom": 1917,
+            "pct": 100.0,
+            "ci95_pct": [
+              99.8078,
+              100.0
+            ]
+          },
+          "is4": {
+            "hits": 1753,
+            "denom": 1754,
+            "pct": 99.943,
+            "ci95_pct": [
+              99.6828,
+              99.9986
+            ]
+          }
+        },
+        "curve_256d": [
+          {
+            "horizon_days": 1,
+            "n_firms": 2000,
+            "median_sample_size": 5188,
+            "median_abs_skew": 1.942588,
+            "mean_abs_skew": 1.964049,
+            "median_signed_skew": -1.942588,
+            "mean_signed_skew": -1.964045
+          },
+          {
+            "horizon_days": 2,
+            "n_firms": 2000,
+            "median_sample_size": 2593,
+            "median_abs_skew": 1.371523,
+            "mean_abs_skew": 1.382431,
+            "median_signed_skew": -1.371523,
+            "mean_signed_skew": -1.382425
+          },
+          {
+            "horizon_days": 4,
+            "n_firms": 1994,
+            "median_sample_size": 1302,
+            "median_abs_skew": 0.968081,
+            "mean_abs_skew": 0.974171,
+            "median_signed_skew": -0.968081,
+            "mean_signed_skew": -0.973339
+          },
+          {
+            "horizon_days": 8,
+            "n_firms": 1987,
+            "median_sample_size": 655,
+            "median_abs_skew": 0.672866,
+            "mean_abs_skew": 0.677134,
+            "median_signed_skew": -0.672846,
+            "mean_signed_skew": -0.672036
+          },
+          {
+            "horizon_days": 16,
+            "n_firms": 1965,
+            "median_sample_size": 331,
+            "median_abs_skew": 0.468672,
+            "mean_abs_skew": 0.476974,
+            "median_signed_skew": -0.465247,
+            "mean_signed_skew": -0.46071
+          },
+          {
+            "horizon_days": 32,
+            "n_firms": 1917,
+            "median_sample_size": 171,
+            "median_abs_skew": 0.330009,
+            "mean_abs_skew": 0.350894,
+            "median_signed_skew": -0.320113,
+            "mean_signed_skew": -0.31685
+          },
+          {
+            "horizon_days": 64,
+            "n_firms": 1842,
+            "median_sample_size": 89,
+            "median_abs_skew": 0.256874,
+            "mean_abs_skew": 0.309719,
+            "median_signed_skew": -0.222524,
+            "mean_signed_skew": -0.226327
+          },
+          {
+            "horizon_days": 128,
+            "n_firms": 1754,
+            "median_sample_size": 48,
+            "median_abs_skew": 0.243789,
+            "mean_abs_skew": 0.314018,
+            "median_signed_skew": -0.147816,
+            "mean_signed_skew": -0.151981
+          },
+          {
+            "horizon_days": 256,
+            "n_firms": 1374,
+            "median_sample_size": 30,
+            "median_abs_skew": 0.285634,
+            "mean_abs_skew": 0.34357,
+            "median_signed_skew": -0.094548,
+            "mean_signed_skew": -0.100393
+          }
+        ]
+      }
+    }
+  },
+  "corrected_balanced_cohort": {
+    "log_overlapping": {
+      "n_cohort_firms": 1535,
+      "min_firm_days": 2520,
+      "min_blocks": 10,
+      "overlap": true,
+      "return_kind": "log",
+      "log2_decay_slope_1_to_256d": 0.0408,
+      "theoretical_iid_slope": -0.5,
+      "log2_decay_intercept": -1.3436,
+      "log2_decay_r2": 0.1635,
+      "horizons": [
+        {
+          "horizon_days": 1,
+          "n_firms": 1535,
+          "median_eff_blocks": 7572,
+          "median_abs_skew": 0.357436,
+          "median_abs_skew_ci95": [
+            0.332528,
+            0.386257
+          ],
+          "iqr_abs_skew": [
+            0.154318,
+            0.80672
+          ],
+          "trimmed_mean_abs_skew": 0.560536,
+          "median_signed_skew": -0.218873,
+          "median_signed_skew_ci95": [
+            -0.253435,
+            -0.197386
+          ],
+          "mean_signed_skew": -0.286677,
+          "pct_negative_skew": 70.1629,
+          "median_abs_z_iid": 12.3465,
+          "excess_skew_var": 13.133013,
+          "theoretical_1_over_sqrt_n_ratio": 1.0
+        },
+        {
+          "horizon_days": 2,
+          "n_firms": 1535,
+          "median_eff_blocks": 3786,
+          "median_abs_skew": 0.33815,
+          "median_abs_skew_ci95": [
+            0.314639,
+            0.358804
+          ],
+          "iqr_abs_skew": [
+            0.148636,
+            0.705638
+          ],
+          "trimmed_mean_abs_skew": 0.48671,
+          "median_signed_skew": -0.237579,
+          "median_signed_skew_ci95": [
+            -0.265943,
+            -0.21155
+          ],
+          "mean_signed_skew": -0.262794,
+          "pct_negative_skew": 71.987,
+          "median_abs_z_iid": 8.3724,
+          "excess_skew_var": 7.058013,
+          "theoretical_1_over_sqrt_n_ratio": 0.707107
+        },
+        {
+          "horizon_days": 4,
+          "n_firms": 1535,
+          "median_eff_blocks": 1893,
+          "median_abs_skew": 0.389724,
+          "median_abs_skew_ci95": [
+            0.366496,
+            0.410424
+          ],
+          "iqr_abs_skew": [
+            0.17727,
+            0.746956
+          ],
+          "trimmed_mean_abs_skew": 0.519406,
+          "median_signed_skew": -0.320757,
+          "median_signed_skew_ci95": [
+            -0.341006,
+            -0.299922
+          ],
+          "mean_signed_skew": -0.361051,
+          "pct_negative_skew": 78.9577,
+          "median_abs_z_iid": 6.7551,
+          "excess_skew_var": 4.016485,
+          "theoretical_1_over_sqrt_n_ratio": 0.5
+        },
+        {
+          "horizon_days": 8,
+          "n_firms": 1535,
+          "median_eff_blocks": 946,
+          "median_abs_skew": 0.510113,
+          "median_abs_skew_ci95": [
+            0.482813,
+            0.533803
+          ],
+          "iqr_abs_skew": [
+            0.254435,
+            0.955728
+          ],
+          "trimmed_mean_abs_skew": 0.652826,
+          "median_signed_skew": -0.463254,
+          "median_signed_skew_ci95": [
+            -0.487479,
+            -0.427346
+          ],
+          "mean_signed_skew": -0.563492,
+          "pct_negative_skew": 85.0163,
+          "median_abs_z_iid": 6.2923,
+          "excess_skew_var": 2.965336,
+          "theoretical_1_over_sqrt_n_ratio": 0.353553
+        },
+        {
+          "horizon_days": 16,
+          "n_firms": 1535,
+          "median_eff_blocks": 473,
+          "median_abs_skew": 0.555506,
+          "median_abs_skew_ci95": [
+            0.525737,
+            0.583666
+          ],
+          "iqr_abs_skew": [
+            0.284636,
+            0.97228
+          ],
+          "trimmed_mean_abs_skew": 0.675291,
+          "median_signed_skew": -0.509441,
+          "median_signed_skew_ci95": [
+            -0.546146,
+            -0.464882
+          ],
+          "mean_signed_skew": -0.603488,
+          "pct_negative_skew": 87.101,
+          "median_abs_z_iid": 4.7898,
+          "excess_skew_var": 2.002113,
+          "theoretical_1_over_sqrt_n_ratio": 0.25
+        },
+        {
+          "horizon_days": 32,
+          "n_firms": 1535,
+          "median_eff_blocks": 236,
+          "median_abs_skew": 0.554672,
+          "median_abs_skew_ci95": [
+            0.525389,
+            0.579986
+          ],
+          "iqr_abs_skew": [
+            0.278299,
+            0.929761
+          ],
+          "trimmed_mean_abs_skew": 0.658464,
+          "median_signed_skew": -0.513312,
+          "median_signed_skew_ci95": [
+            -0.549873,
+            -0.484711
+          ],
+          "mean_signed_skew": -0.589741,
+          "pct_negative_skew": 86.3192,
+          "median_abs_z_iid": 3.3317,
+          "excess_skew_var": 1.372775,
+          "theoretical_1_over_sqrt_n_ratio": 0.176777
+        },
+        {
+          "horizon_days": 64,
+          "n_firms": 1535,
+          "median_eff_blocks": 118,
+          "median_abs_skew": 0.496441,
+          "median_abs_skew_ci95": [
+            0.470271,
+            0.521741
+          ],
+          "iqr_abs_skew": [
+            0.243098,
+            0.884799
+          ],
+          "trimmed_mean_abs_skew": 0.599542,
+          "median_signed_skew": -0.454931,
+          "median_signed_skew_ci95": [
+            -0.481451,
+            -0.429883
+          ],
+          "mean_signed_skew": -0.512597,
+          "pct_negative_skew": 84.2345,
+          "median_abs_z_iid": 2.1771,
+          "excess_skew_var": 0.910452,
+          "theoretical_1_over_sqrt_n_ratio": 0.125
+        },
+        {
+          "horizon_days": 128,
+          "n_firms": 1535,
+          "median_eff_blocks": 59,
+          "median_abs_skew": 0.453258,
+          "median_abs_skew_ci95": [
+            0.429605,
+            0.47967
+          ],
+          "iqr_abs_skew": [
+            0.211906,
+            0.786757
+          ],
+          "trimmed_mean_abs_skew": 0.526015,
+          "median_signed_skew": -0.380589,
+          "median_signed_skew_ci95": [
+            -0.414821,
+            -0.347258
+          ],
+          "mean_signed_skew": -0.399226,
+          "pct_negative_skew": 77.785,
+          "median_abs_z_iid": 1.3663,
+          "excess_skew_var": 0.54874,
+          "theoretical_1_over_sqrt_n_ratio": 0.088388
+        },
+        {
+          "horizon_days": 256,
+          "n_firms": 1527,
+          "median_eff_blocks": 29,
+          "median_abs_skew": 0.380525,
+          "median_abs_skew_ci95": [
+            0.354292,
+            0.402348
+          ],
+          "iqr_abs_skew": [
+            0.162467,
+            0.664471
+          ],
+          "trimmed_mean_abs_skew": 0.438034,
+          "median_signed_skew": -0.242285,
+          "median_signed_skew_ci95": [
+            -0.273504,
+            -0.211534
+          ],
+          "mean_signed_skew": -0.264667,
+          "pct_negative_skew": 70.3995,
+          "median_abs_z_iid": 0.7846,
+          "excess_skew_var": 0.210328,
+          "theoretical_1_over_sqrt_n_ratio": 0.0625
+        },
+        {
+          "horizon_days": 512,
+          "n_firms": 1122,
+          "median_eff_blocks": 17,
+          "median_abs_skew": 0.375969,
+          "median_abs_skew_ci95": [
+            0.345687,
+            0.409196
+          ],
+          "iqr_abs_skew": [
+            0.160777,
+            0.672574
+          ],
+          "trimmed_mean_abs_skew": 0.451689,
+          "median_signed_skew": -0.230626,
+          "median_signed_skew_ci95": [
+            -0.272224,
+            -0.19693
+          ],
+          "mean_signed_skew": -0.284613,
+          "pct_negative_skew": 69.4296,
+          "median_abs_z_iid": 0.6495,
+          "excess_skew_var": 0.104491,
+          "theoretical_1_over_sqrt_n_ratio": 0.044194
+        }
+      ]
+    },
+    "log_non_overlapping": {
+      "n_cohort_firms": 1535,
+      "min_firm_days": 2520,
+      "min_blocks": 10,
+      "overlap": false,
+      "return_kind": "log",
+      "log2_decay_slope_1_to_256d": 0.0575,
+      "theoretical_iid_slope": -0.5,
+      "log2_decay_intercept": -1.3871,
+      "log2_decay_r2": 0.4969,
+      "horizons": [
+        {
+          "horizon_days": 1,
+          "n_firms": 1535,
+          "median_eff_blocks": 7572,
+          "median_abs_skew": 0.357436,
+          "median_abs_skew_ci95": [
+            0.332528,
+            0.386257
+          ],
+          "iqr_abs_skew": [
+            0.154318,
+            0.80672
+          ],
+          "trimmed_mean_abs_skew": 0.560536,
+          "median_signed_skew": -0.218873,
+          "median_signed_skew_ci95": [
+            -0.253435,
+            -0.197386
+          ],
+          "mean_signed_skew": -0.286677,
+          "pct_negative_skew": 70.1629,
+          "median_abs_z_iid": 12.3465,
+          "excess_skew_var": 13.133013,
+          "theoretical_1_over_sqrt_n_ratio": 1.0
+        },
+        {
+          "horizon_days": 2,
+          "n_firms": 1535,
+          "median_eff_blocks": 3786,
+          "median_abs_skew": 0.362488,
+          "median_abs_skew_ci95": [
+            0.339823,
+            0.38928
+          ],
+          "iqr_abs_skew": [
+            0.166443,
+            0.751965
+          ],
+          "trimmed_mean_abs_skew": 0.510695,
+          "median_signed_skew": -0.243848,
+          "median_signed_skew_ci95": [
+            -0.26397,
+            -0.217174
+          ],
+          "mean_signed_skew": -0.24427,
+          "pct_negative_skew": 70.6189,
+          "median_abs_z_iid": 8.8259,
+          "excess_skew_var": 6.983766,
+          "theoretical_1_over_sqrt_n_ratio": 0.707107
+        },
+        {
+          "horizon_days": 4,
+          "n_firms": 1535,
+          "median_eff_blocks": 1893,
+          "median_abs_skew": 0.385676,
+          "median_abs_skew_ci95": [
+            0.363692,
+            0.413388
+          ],
+          "iqr_abs_skew": [
+            0.19574,
+            0.763279
+          ],
+          "trimmed_mean_abs_skew": 0.530792,
+          "median_signed_skew": -0.315912,
+          "median_signed_skew_ci95": [
+            -0.343448,
+            -0.287291
+          ],
+          "mean_signed_skew": -0.336365,
+          "pct_negative_skew": 77.7199,
+          "median_abs_z_iid": 6.8442,
+          "excess_skew_var": 4.128641,
+          "theoretical_1_over_sqrt_n_ratio": 0.5
+        },
+        {
+          "horizon_days": 8,
+          "n_firms": 1535,
+          "median_eff_blocks": 946,
+          "median_abs_skew": 0.491645,
+          "median_abs_skew_ci95": [
+            0.468677,
+            0.524648
+          ],
+          "iqr_abs_skew": [
+            0.24741,
+            0.94565
+          ],
+          "trimmed_mean_abs_skew": 0.649276,
+          "median_signed_skew": -0.429979,
+          "median_signed_skew_ci95": [
+            -0.460754,
+            -0.402554
+          ],
+          "mean_signed_skew": -0.52063,
+          "pct_negative_skew": 82.0195,
+          "median_abs_z_iid": 6.1959,
+          "excess_skew_var": 2.971659,
+          "theoretical_1_over_sqrt_n_ratio": 0.353553
+        },
+        {
+          "horizon_days": 16,
+          "n_firms": 1535,
+          "median_eff_blocks": 473,
+          "median_abs_skew": 0.523591,
+          "median_abs_skew_ci95": [
+            0.491111,
+            0.544786
+          ],
+          "iqr_abs_skew": [
+            0.263024,
+            0.967553
+          ],
+          "trimmed_mean_abs_skew": 0.654612,
+          "median_signed_skew": -0.473372,
+          "median_signed_skew_ci95": [
+            -0.49562,
+            -0.448542
+          ],
+          "mean_signed_skew": -0.565404,
+          "pct_negative_skew": 82.8664,
+          "median_abs_z_iid": 4.5436,
+          "excess_skew_var": 2.047033,
+          "theoretical_1_over_sqrt_n_ratio": 0.25
+        },
+        {
+          "horizon_days": 32,
+          "n_firms": 1535,
+          "median_eff_blocks": 236,
+          "median_abs_skew": 0.514615,
+          "median_abs_skew_ci95": [
+            0.481935,
+            0.545571
+          ],
+          "iqr_abs_skew": [
+            0.248527,
+            0.948973
+          ],
+          "trimmed_mean_abs_skew": 0.645629,
+          "median_signed_skew": -0.454536,
+          "median_signed_skew_ci95": [
+            -0.492151,
+            -0.424998
+          ],
+          "mean_signed_skew": -0.548333,
+          "pct_negative_skew": 82.9316,
+          "median_abs_z_iid": 3.1541,
+          "excess_skew_var": 1.388942,
+          "theoretical_1_over_sqrt_n_ratio": 0.176777
+        },
+        {
+          "horizon_days": 64,
+          "n_firms": 1535,
+          "median_eff_blocks": 118,
+          "median_abs_skew": 0.511327,
+          "median_abs_skew_ci95": [
+            0.483337,
+            0.542792
+          ],
+          "iqr_abs_skew": [
+            0.243449,
+            0.917275
+          ],
+          "trimmed_mean_abs_skew": 0.620829,
+          "median_signed_skew": -0.441358,
+          "median_signed_skew_ci95": [
+            -0.474519,
+            -0.408957
+          ],
+          "mean_signed_skew": -0.486498,
+          "pct_negative_skew": 79.9349,
+          "median_abs_z_iid": 2.1718,
+          "excess_skew_var": 0.933842,
+          "theoretical_1_over_sqrt_n_ratio": 0.125
+        },
+        {
+          "horizon_days": 128,
+          "n_firms": 1535,
+          "median_eff_blocks": 59,
+          "median_abs_skew": 0.474895,
+          "median_abs_skew_ci95": [
+            0.455166,
+            0.503396
+          ],
+          "iqr_abs_skew": [
+            0.24503,
+            0.865754
+          ],
+          "trimmed_mean_abs_skew": 0.578602,
+          "median_signed_skew": -0.371203,
+          "median_signed_skew_ci95": [
+            -0.406276,
+            -0.342189
+          ],
+          "mean_signed_skew": -0.389372,
+          "pct_negative_skew": 73.6156,
+          "median_abs_z_iid": 1.4383,
+          "excess_skew_var": 0.674719,
+          "theoretical_1_over_sqrt_n_ratio": 0.088388
+        },
+        {
+          "horizon_days": 256,
+          "n_firms": 1527,
+          "median_eff_blocks": 29,
+          "median_abs_skew": 0.455542,
+          "median_abs_skew_ci95": [
+            0.42667,
+            0.483973
+          ],
+          "iqr_abs_skew": [
+            0.208079,
+            0.791567
+          ],
+          "trimmed_mean_abs_skew": 0.524953,
+          "median_signed_skew": -0.207693,
+          "median_signed_skew_ci95": [
+            -0.243743,
+            -0.175259
+          ],
+          "mean_signed_skew": -0.238328,
+          "pct_negative_skew": 63.9817,
+          "median_abs_z_iid": 0.9643,
+          "excess_skew_var": 0.390828,
+          "theoretical_1_over_sqrt_n_ratio": 0.0625
+        },
+        {
+          "horizon_days": 512,
+          "n_firms": 1122,
+          "median_eff_blocks": 17,
+          "median_abs_skew": 0.45732,
+          "median_abs_skew_ci95": [
+            0.423942,
+            0.495667
+          ],
+          "iqr_abs_skew": [
+            0.2004,
+            0.817165
+          ],
+          "trimmed_mean_abs_skew": 0.547617,
+          "median_signed_skew": -0.195895,
+          "median_signed_skew_ci95": [
+            -0.241076,
+            -0.152562
+          ],
+          "mean_signed_skew": -0.238811,
+          "pct_negative_skew": 64.082,
+          "median_abs_z_iid": 0.7751,
+          "excess_skew_var": 0.318439,
+          "theoretical_1_over_sqrt_n_ratio": 0.044194
+        }
+      ]
+    },
+    "simple_overlapping": {
+      "n_cohort_firms": 1535,
+      "min_firm_days": 2520,
+      "min_blocks": 10,
+      "overlap": true,
+      "return_kind": "simple",
+      "log2_decay_slope_1_to_256d": 0.165,
+      "theoretical_iid_slope": -0.5,
+      "log2_decay_intercept": -1.6206,
+      "log2_decay_r2": 0.6938,
+      "horizons": [
+        {
+          "horizon_days": 1,
+          "n_firms": 1535,
+          "median_eff_blocks": 7572,
+          "median_abs_skew": 0.414402,
+          "median_abs_skew_ci95": [
+            0.392245,
+            0.444582
+          ],
+          "iqr_abs_skew": [
+            0.192539,
+            0.844428
+          ],
+          "trimmed_mean_abs_skew": 0.660836,
+          "median_signed_skew": 0.322272,
+          "median_signed_skew_ci95": [
+            0.290228,
+            0.354326
+          ],
+          "mean_signed_skew": 1.496117,
+          "pct_negative_skew": 24.6906,
+          "median_abs_z_iid": 14.6038,
+          "excess_skew_var": 66.294358,
+          "theoretical_1_over_sqrt_n_ratio": 1.0
+        },
+        {
+          "horizon_days": 2,
+          "n_firms": 1535,
+          "median_eff_blocks": 3786,
+          "median_abs_skew": 0.421502,
+          "median_abs_skew_ci95": [
+            0.395416,
+            0.439036
+          ],
+          "iqr_abs_skew": [
+            0.180862,
+            0.845344
+          ],
+          "trimmed_mean_abs_skew": 0.63465,
+          "median_signed_skew": 0.360547,
+          "median_signed_skew_ci95": [
+            0.323691,
+            0.389983
+          ],
+          "mean_signed_skew": 1.341809,
+          "pct_negative_skew": 19.7394,
+          "median_abs_z_iid": 10.204,
+          "excess_skew_var": 39.57107,
+          "theoretical_1_over_sqrt_n_ratio": 0.707107
+        },
+        {
+          "horizon_days": 4,
+          "n_firms": 1535,
+          "median_eff_blocks": 1893,
+          "median_abs_skew": 0.395566,
+          "median_abs_skew_ci95": [
+            0.368508,
+            0.417621
+          ],
+          "iqr_abs_skew": [
+            0.172879,
+            0.830808
+          ],
+          "trimmed_mean_abs_skew": 0.606382,
+          "median_signed_skew": 0.342353,
+          "median_signed_skew_ci95": [
+            0.321097,
+            0.36979
+          ],
+          "mean_signed_skew": 1.167395,
+          "pct_negative_skew": 19.9349,
+          "median_abs_z_iid": 6.8428,
+          "excess_skew_var": 23.283368,
+          "theoretical_1_over_sqrt_n_ratio": 0.5
+        },
+        {
+          "horizon_days": 8,
+          "n_firms": 1535,
+          "median_eff_blocks": 946,
+          "median_abs_skew": 0.380085,
+          "median_abs_skew_ci95": [
+            0.349558,
+            0.400025
+          ],
+          "iqr_abs_skew": [
+            0.159397,
+            0.806764
+          ],
+          "trimmed_mean_abs_skew": 0.572999,
+          "median_signed_skew": 0.268054,
+          "median_signed_skew_ci95": [
+            0.23234,
+            0.29765
+          ],
+          "mean_signed_skew": 0.916531,
+          "pct_negative_skew": 28.3388,
+          "median_abs_z_iid": 4.6215,
+          "excess_skew_var": 15.127573,
+          "theoretical_1_over_sqrt_n_ratio": 0.353553
+        },
+        {
+          "horizon_days": 16,
+          "n_firms": 1535,
+          "median_eff_blocks": 473,
+          "median_abs_skew": 0.377835,
+          "median_abs_skew_ci95": [
+            0.354066,
+            0.411151
+          ],
+          "iqr_abs_skew": [
+            0.159381,
+            0.813537
+          ],
+          "trimmed_mean_abs_skew": 0.584623,
+          "median_signed_skew": 0.294265,
+          "median_signed_skew_ci95": [
+            0.264199,
+            0.332928
+          ],
+          "mean_signed_skew": 0.892655,
+          "pct_negative_skew": 24.43,
+          "median_abs_z_iid": 3.2388,
+          "excess_skew_var": 11.279416,
+          "theoretical_1_over_sqrt_n_ratio": 0.25
+        },
+        {
+          "horizon_days": 32,
+          "n_firms": 1535,
+          "median_eff_blocks": 236,
+          "median_abs_skew": 0.47577,
+          "median_abs_skew_ci95": [
+            0.442796,
+            0.510885
+          ],
+          "iqr_abs_skew": [
+            0.193707,
+            0.957893
+          ],
+          "trimmed_mean_abs_skew": 0.698036,
+          "median_signed_skew": 0.404855,
+          "median_signed_skew_ci95": [
+            0.365795,
+            0.45449
+          ],
+          "mean_signed_skew": 0.982009,
+          "pct_negative_skew": 20.8469,
+          "median_abs_z_iid": 2.8504,
+          "excess_skew_var": 9.91547,
+          "theoretical_1_over_sqrt_n_ratio": 0.176777
+        },
+        {
+          "horizon_days": 64,
+          "n_firms": 1535,
+          "median_eff_blocks": 118,
+          "median_abs_skew": 0.595408,
+          "median_abs_skew_ci95": [
+            0.561588,
+            0.64671
+          ],
+          "iqr_abs_skew": [
+            0.252196,
+            1.2125
+          ],
+          "trimmed_mean_abs_skew": 0.837919,
+          "median_signed_skew": 0.562817,
+          "median_signed_skew_ci95": [
+            0.521813,
+            0.609447
+          ],
+          "mean_signed_skew": 1.106685,
+          "pct_negative_skew": 15.9609,
+          "median_abs_z_iid": 2.5886,
+          "excess_skew_var": 7.931604,
+          "theoretical_1_over_sqrt_n_ratio": 0.125
+        },
+        {
+          "horizon_days": 128,
+          "n_firms": 1535,
+          "median_eff_blocks": 59,
+          "median_abs_skew": 0.836604,
+          "median_abs_skew_ci95": [
+            0.770682,
+            0.890842
+          ],
+          "iqr_abs_skew": [
+            0.3649,
+            1.584811
+          ],
+          "trimmed_mean_abs_skew": 1.067059,
+          "median_signed_skew": 0.834035,
+          "median_signed_skew_ci95": [
+            0.769099,
+            0.886505
+          ],
+          "mean_signed_skew": 1.336076,
+          "pct_negative_skew": 8.6645,
+          "median_abs_z_iid": 2.4827,
+          "excess_skew_var": 7.25526,
+          "theoretical_1_over_sqrt_n_ratio": 0.088388
+        },
+        {
+          "horizon_days": 256,
+          "n_firms": 1527,
+          "median_eff_blocks": 29,
+          "median_abs_skew": 1.061653,
+          "median_abs_skew_ci95": [
+            1.007252,
+            1.115907
+          ],
+          "iqr_abs_skew": [
+            0.563507,
+            1.908423
+          ],
+          "trimmed_mean_abs_skew": 1.312986,
+          "median_signed_skew": 1.061653,
+          "median_signed_skew_ci95": [
+            1.007252,
+            1.115907
+          ],
+          "mean_signed_skew": 1.52826,
+          "pct_negative_skew": 4.6496,
+          "median_abs_z_iid": 2.2989,
+          "excess_skew_var": 6.209266,
+          "theoretical_1_over_sqrt_n_ratio": 0.0625
+        },
+        {
+          "horizon_days": 512,
+          "n_firms": 1122,
+          "median_eff_blocks": 17,
+          "median_abs_skew": 1.20737,
+          "median_abs_skew_ci95": [
+            1.147117,
+            1.287115
+          ],
+          "iqr_abs_skew": [
+            0.684642,
+            2.036155
+          ],
+          "trimmed_mean_abs_skew": 1.473144,
+          "median_signed_skew": 1.20737,
+          "median_signed_skew_ci95": [
+            1.147117,
+            1.287115
+          ],
+          "mean_signed_skew": 1.621803,
+          "pct_negative_skew": 2.852,
+          "median_abs_z_iid": 2.0871,
+          "excess_skew_var": 4.549774,
+          "theoretical_1_over_sqrt_n_ratio": 0.044194
+        }
+      ]
+    },
+    "simple_non_overlapping": {
+      "n_cohort_firms": 1535,
+      "min_firm_days": 2520,
+      "min_blocks": 10,
+      "overlap": false,
+      "return_kind": "simple",
+      "log2_decay_slope_1_to_256d": 0.118,
+      "theoretical_iid_slope": -0.5,
+      "log2_decay_intercept": -1.5213,
+      "log2_decay_r2": 0.7206,
+      "horizons": [
+        {
+          "horizon_days": 1,
+          "n_firms": 1535,
+          "median_eff_blocks": 7572,
+          "median_abs_skew": 0.414402,
+          "median_abs_skew_ci95": [
+            0.392245,
+            0.444582
+          ],
+          "iqr_abs_skew": [
+            0.192539,
+            0.844428
+          ],
+          "trimmed_mean_abs_skew": 0.660836,
+          "median_signed_skew": 0.322272,
+          "median_signed_skew_ci95": [
+            0.290228,
+            0.354326
+          ],
+          "mean_signed_skew": 1.496117,
+          "pct_negative_skew": 24.6906,
+          "median_abs_z_iid": 14.6038,
+          "excess_skew_var": 66.294358,
+          "theoretical_1_over_sqrt_n_ratio": 1.0
+        },
+        {
+          "horizon_days": 2,
+          "n_firms": 1535,
+          "median_eff_blocks": 3786,
+          "median_abs_skew": 0.412039,
+          "median_abs_skew_ci95": [
+            0.385675,
+            0.443808
+          ],
+          "iqr_abs_skew": [
+            0.185794,
+            0.861236
+          ],
+          "trimmed_mean_abs_skew": 0.625988,
+          "median_signed_skew": 0.328528,
+          "median_signed_skew_ci95": [
+            0.303263,
+            0.36544
+          ],
+          "mean_signed_skew": 1.258238,
+          "pct_negative_skew": 21.759,
+          "median_abs_z_iid": 10.3448,
+          "excess_skew_var": 35.056672,
+          "theoretical_1_over_sqrt_n_ratio": 0.707107
+        },
+        {
+          "horizon_days": 4,
+          "n_firms": 1535,
+          "median_eff_blocks": 1893,
+          "median_abs_skew": 0.403789,
+          "median_abs_skew_ci95": [
+            0.37184,
+            0.440274
+          ],
+          "iqr_abs_skew": [
+            0.17531,
+            0.838217
+          ],
+          "trimmed_mean_abs_skew": 0.594027,
+          "median_signed_skew": 0.314403,
+          "median_signed_skew_ci95": [
+            0.29084,
+            0.348714
+          ],
+          "mean_signed_skew": 1.055596,
+          "pct_negative_skew": 23.127,
+          "median_abs_z_iid": 6.8359,
+          "excess_skew_var": 19.018295,
+          "theoretical_1_over_sqrt_n_ratio": 0.5
+        },
+        {
+          "horizon_days": 8,
+          "n_firms": 1535,
+          "median_eff_blocks": 946,
+          "median_abs_skew": 0.379174,
+          "median_abs_skew_ci95": [
+            0.359134,
+            0.407545
+          ],
+          "iqr_abs_skew": [
+            0.169681,
+            0.833468
+          ],
+          "trimmed_mean_abs_skew": 0.585709,
+          "median_signed_skew": 0.232678,
+          "median_signed_skew_ci95": [
+            0.196093,
+            0.268003
+          ],
+          "mean_signed_skew": 0.787091,
+          "pct_negative_skew": 30.8143,
+          "median_abs_z_iid": 4.6153,
+          "excess_skew_var": 9.860668,
+          "theoretical_1_over_sqrt_n_ratio": 0.353553
+        },
+        {
+          "horizon_days": 16,
+          "n_firms": 1535,
+          "median_eff_blocks": 473,
+          "median_abs_skew": 0.402482,
+          "median_abs_skew_ci95": [
+            0.37868,
+            0.437413
+          ],
+          "iqr_abs_skew": [
+            0.17467,
+            0.848823
+          ],
+          "trimmed_mean_abs_skew": 0.592563,
+          "median_signed_skew": 0.279151,
+          "median_signed_skew_ci95": [
+            0.239775,
+            0.306785
+          ],
+          "mean_signed_skew": 0.707661,
+          "pct_negative_skew": 28.5342,
+          "median_abs_z_iid": 3.4249,
+          "excess_skew_var": 5.149766,
+          "theoretical_1_over_sqrt_n_ratio": 0.25
+        },
+        {
+          "horizon_days": 32,
+          "n_firms": 1535,
+          "median_eff_blocks": 236,
+          "median_abs_skew": 0.467806,
+          "median_abs_skew_ci95": [
+            0.436313,
+            0.506149
+          ],
+          "iqr_abs_skew": [
+            0.215577,
+            0.946934
+          ],
+          "trimmed_mean_abs_skew": 0.66719,
+          "median_signed_skew": 0.363238,
+          "median_signed_skew_ci95": [
+            0.32499,
+            0.403946
+          ],
+          "mean_signed_skew": 0.740854,
+          "pct_negative_skew": 24.43,
+          "median_abs_z_iid": 2.818,
+          "excess_skew_var": 3.494737,
+          "theoretical_1_over_sqrt_n_ratio": 0.176777
+        },
+        {
+          "horizon_days": 64,
+          "n_firms": 1535,
+          "median_eff_blocks": 118,
+          "median_abs_skew": 0.53143,
+          "median_abs_skew_ci95": [
+            0.505082,
+            0.571678
+          ],
+          "iqr_abs_skew": [
+            0.23449,
+            1.08152
+          ],
+          "trimmed_mean_abs_skew": 0.737505,
+          "median_signed_skew": 0.456802,
+          "median_signed_skew_ci95": [
+            0.401784,
+            0.50429
+          ],
+          "mean_signed_skew": 0.803386,
+          "pct_negative_skew": 22.6059,
+          "median_abs_z_iid": 2.2839,
+          "excess_skew_var": 2.757633,
+          "theoretical_1_over_sqrt_n_ratio": 0.125
+        },
+        {
+          "horizon_days": 128,
+          "n_firms": 1535,
+          "median_eff_blocks": 59,
+          "median_abs_skew": 0.694978,
+          "median_abs_skew_ci95": [
+            0.6427,
+            0.734295
+          ],
+          "iqr_abs_skew": [
+            0.294379,
+            1.339231
+          ],
+          "trimmed_mean_abs_skew": 0.896189,
+          "median_signed_skew": 0.656677,
+          "median_signed_skew_ci95": [
+            0.622984,
+            0.711881
+          ],
+          "mean_signed_skew": 0.97807,
+          "pct_negative_skew": 15.0489,
+          "median_abs_z_iid": 2.0842,
+          "excess_skew_var": 2.525912,
+          "theoretical_1_over_sqrt_n_ratio": 0.088388
+        },
+        {
+          "horizon_days": 256,
+          "n_firms": 1527,
+          "median_eff_blocks": 29,
+          "median_abs_skew": 0.789553,
+          "median_abs_skew_ci95": [
+            0.739145,
+            0.83771
+          ],
+          "iqr_abs_skew": [
+            0.382997,
+            1.527673
+          ],
+          "trimmed_mean_abs_skew": 0.988293,
+          "median_signed_skew": 0.767082,
+          "median_signed_skew_ci95": [
+            0.722357,
+            0.822664
+          ],
+          "mean_signed_skew": 1.016357,
+          "pct_negative_skew": 12.5082,
+          "median_abs_z_iid": 1.6736,
+          "excess_skew_var": 1.999956,
+          "theoretical_1_over_sqrt_n_ratio": 0.0625
+        },
+        {
+          "horizon_days": 512,
+          "n_firms": 1122,
+          "median_eff_blocks": 17,
+          "median_abs_skew": 0.876391,
+          "median_abs_skew_ci95": [
+            0.822972,
+            0.922851
+          ],
+          "iqr_abs_skew": [
+            0.418142,
+            1.499073
+          ],
+          "trimmed_mean_abs_skew": 1.020793,
+          "median_signed_skew": 0.850222,
+          "median_signed_skew_ci95": [
+            0.797427,
+            0.907924
+          ],
+          "mean_signed_skew": 1.021923,
+          "pct_negative_skew": 11.943,
+          "median_abs_z_iid": 1.4754,
+          "excess_skew_var": 1.672144,
+          "theoretical_1_over_sqrt_n_ratio": 0.044194
+        }
+      ]
+    },
+    "log_overlapping_winsorized_05_995": {
+      "n_cohort_firms": 1535,
+      "min_firm_days": 2520,
+      "min_blocks": 10,
+      "overlap": true,
+      "return_kind": "log",
+      "log2_decay_slope_1_to_256d": 0.2562,
+      "theoretical_iid_slope": -0.5,
+      "log2_decay_intercept": -3.215,
+      "log2_decay_r2": 0.8933,
+      "horizons": [
+        {
+          "horizon_days": 1,
+          "n_firms": 1535,
+          "median_eff_blocks": 7572,
+          "median_abs_skew": 0.10191,
+          "median_abs_skew_ci95": [
+            0.096168,
+            0.107831
+          ],
+          "iqr_abs_skew": [
+            0.044242,
+            0.177613
+          ],
+          "trimmed_mean_abs_skew": 0.117525,
+          "median_signed_skew": 0.020867,
+          "median_signed_skew_ci95": [
+            0.012052,
+            0.028302
+          ],
+          "mean_signed_skew": 0.011272,
+          "pct_negative_skew": 42.671,
+          "median_abs_z_iid": 3.5435,
+          "excess_skew_var": 0.030811,
+          "theoretical_1_over_sqrt_n_ratio": 1.0
+        },
+        {
+          "horizon_days": 2,
+          "n_firms": 1535,
+          "median_eff_blocks": 3786,
+          "median_abs_skew": 0.111418,
+          "median_abs_skew_ci95": [
+            0.105057,
+            0.117616
+          ],
+          "iqr_abs_skew": [
+            0.050977,
+            0.207819
+          ],
+          "trimmed_mean_abs_skew": 0.133434,
+          "median_signed_skew": -0.014524,
+          "median_signed_skew_ci95": [
+            -0.027328,
+            -0.004125
+          ],
+          "mean_signed_skew": -0.026244,
+          "pct_negative_skew": 53.8762,
+          "median_abs_z_iid": 2.74,
+          "excess_skew_var": 0.038508,
+          "theoretical_1_over_sqrt_n_ratio": 0.707107
+        },
+        {
+          "horizon_days": 4,
+          "n_firms": 1535,
+          "median_eff_blocks": 1893,
+          "median_abs_skew": 0.134899,
+          "median_abs_skew_ci95": [
+            0.124797,
+            0.141577
+          ],
+          "iqr_abs_skew": [
+            0.063445,
+            0.245815
+          ],
+          "trimmed_mean_abs_skew": 0.160559,
+          "median_signed_skew": -0.070739,
+          "median_signed_skew_ci95": [
+            -0.079232,
+            -0.060783
+          ],
+          "mean_signed_skew": -0.078271,
+          "pct_negative_skew": 65.2117,
+          "median_abs_z_iid": 2.3312,
+          "excess_skew_var": 0.055246,
+          "theoretical_1_over_sqrt_n_ratio": 0.5
+        },
+        {
+          "horizon_days": 8,
+          "n_firms": 1535,
+          "median_eff_blocks": 946,
+          "median_abs_skew": 0.205753,
+          "median_abs_skew_ci95": [
+            0.195139,
+            0.216335
+          ],
+          "iqr_abs_skew": [
+            0.0979,
+            0.344429
+          ],
+          "trimmed_mean_abs_skew": 0.23417,
+          "median_signed_skew": -0.166628,
+          "median_signed_skew_ci95": [
+            -0.183652,
+            -0.153063
+          ],
+          "mean_signed_skew": -0.187064,
+          "pct_negative_skew": 78.241,
+          "median_abs_z_iid": 2.4797,
+          "excess_skew_var": 0.117972,
+          "theoretical_1_over_sqrt_n_ratio": 0.353553
+        },
+        {
+          "horizon_days": 16,
+          "n_firms": 1535,
+          "median_eff_blocks": 473,
+          "median_abs_skew": 0.274412,
+          "median_abs_skew_ci95": [
+            0.258545,
+            0.287326
+          ],
+          "iqr_abs_skew": [
+            0.137691,
+            0.451242
+          ],
+          "trimmed_mean_abs_skew": 0.308148,
+          "median_signed_skew": -0.247502,
+          "median_signed_skew_ci95": [
+            -0.264502,
+            -0.235279
+          ],
+          "mean_signed_skew": -0.276036,
+          "pct_negative_skew": 82.5407,
+          "median_abs_z_iid": 2.3263,
+          "excess_skew_var": 0.192507,
+          "theoretical_1_over_sqrt_n_ratio": 0.25
+        },
+        {
+          "horizon_days": 32,
+          "n_firms": 1535,
+          "median_eff_blocks": 236,
+          "median_abs_skew": 0.319686,
+          "median_abs_skew_ci95": [
+            0.304621,
+            0.340033
+          ],
+          "iqr_abs_skew": [
+            0.162163,
+            0.541256
+          ],
+          "trimmed_mean_abs_skew": 0.374195,
+          "median_signed_skew": -0.296628,
+          "median_signed_skew_ci95": [
+            -0.310688,
+            -0.278479
+          ],
+          "mean_signed_skew": -0.338399,
+          "pct_negative_skew": 82.5407,
+          "median_abs_z_iid": 1.9673,
+          "excess_skew_var": 0.27331,
+          "theoretical_1_over_sqrt_n_ratio": 0.176777
+        },
+        {
+          "horizon_days": 64,
+          "n_firms": 1535,
+          "median_eff_blocks": 118,
+          "median_abs_skew": 0.347455,
+          "median_abs_skew_ci95": [
+            0.329842,
+            0.367592
+          ],
+          "iqr_abs_skew": [
+            0.163577,
+            0.580053
+          ],
+          "trimmed_mean_abs_skew": 0.394936,
+          "median_signed_skew": -0.306733,
+          "median_signed_skew_ci95": [
+            -0.331803,
+            -0.28528
+          ],
+          "mean_signed_skew": -0.338924,
+          "pct_negative_skew": 80.0651,
+          "median_abs_z_iid": 1.4536,
+          "excess_skew_var": 0.280306,
+          "theoretical_1_over_sqrt_n_ratio": 0.125
+        },
+        {
+          "horizon_days": 128,
+          "n_firms": 1535,
+          "median_eff_blocks": 59,
+          "median_abs_skew": 0.352622,
+          "median_abs_skew_ci95": [
+            0.329361,
+            0.374334
+          ],
+          "iqr_abs_skew": [
+            0.162668,
+            0.640728
+          ],
+          "trimmed_mean_abs_skew": 0.416549,
+          "median_signed_skew": -0.257897,
+          "median_signed_skew_ci95": [
+            -0.292404,
+            -0.230549
+          ],
+          "mean_signed_skew": -0.307016,
+          "pct_negative_skew": 74.1368,
+          "median_abs_z_iid": 1.0594,
+          "excess_skew_var": 0.269416,
+          "theoretical_1_over_sqrt_n_ratio": 0.088388
+        },
+        {
+          "horizon_days": 256,
+          "n_firms": 1527,
+          "median_eff_blocks": 29,
+          "median_abs_skew": 0.344063,
+          "median_abs_skew_ci95": [
+            0.323278,
+            0.365875
+          ],
+          "iqr_abs_skew": [
+            0.155355,
+            0.622308
+          ],
+          "trimmed_mean_abs_skew": 0.408775,
+          "median_signed_skew": -0.185918,
+          "median_signed_skew_ci95": [
+            -0.214961,
+            -0.158381
+          ],
+          "mean_signed_skew": -0.227878,
+          "pct_negative_skew": 66.2083,
+          "median_abs_z_iid": 0.7315,
+          "excess_skew_var": 0.122898,
+          "theoretical_1_over_sqrt_n_ratio": 0.0625
+        },
+        {
+          "horizon_days": 512,
+          "n_firms": 1122,
+          "median_eff_blocks": 17,
+          "median_abs_skew": 0.369307,
+          "median_abs_skew_ci95": [
+            0.330716,
+            0.398015
+          ],
+          "iqr_abs_skew": [
+            0.158932,
+            0.657215
+          ],
+          "trimmed_mean_abs_skew": 0.437606,
+          "median_signed_skew": -0.21096,
+          "median_signed_skew_ci95": [
+            -0.251071,
+            -0.17359
+          ],
+          "mean_signed_skew": -0.267228,
+          "pct_negative_skew": 67.2906,
+          "median_abs_z_iid": 0.6281,
+          "excess_skew_var": 0.059008,
+          "theoretical_1_over_sqrt_n_ratio": 0.044194
+        }
+      ]
+    }
+  },
+  "volatility_regimes": {
+    "regime_thresholds": [
+      {
+        "regime": "calm",
+        "n_days": 4525,
+        "min_ann_vol_pct": 2.92,
+        "median_ann_vol_pct": 7.23,
+        "max_ann_vol_pct": 9.14
+      },
+      {
+        "regime": "normal",
+        "n_days": 4525,
+        "min_ann_vol_pct": 9.14,
+        "median_ann_vol_pct": 11.19,
+        "max_ann_vol_pct": 14.12
+      },
+      {
+        "regime": "turbulent",
+        "n_days": 4524,
+        "min_ann_vol_pct": 14.12,
+        "median_ann_vol_pct": 18.95,
+        "max_ann_vol_pct": 113.63
+      }
+    ],
+    "calm": {
+      "n_cohort_firms": 802,
+      "min_firm_days": 800,
+      "min_blocks": 10,
+      "overlap": false,
+      "return_kind": "log",
+      "log2_decay_slope_1_to_256d": 0.0351,
+      "theoretical_iid_slope": -0.5,
+      "log2_decay_intercept": -1.7104,
+      "log2_decay_r2": 0.3925,
+      "horizons": [
+        {
+          "horizon_days": 1,
+          "n_firms": 802,
+          "median_eff_blocks": 3328,
+          "median_abs_skew": 0.333694,
+          "median_abs_skew_ci95": [
+            0.310923,
+            0.360229
+          ],
+          "iqr_abs_skew": [
+            0.147506,
+            0.689752
+          ],
+          "trimmed_mean_abs_skew": 0.489815,
+          "median_signed_skew": 0.147775,
+          "median_signed_skew_ci95": [
+            0.115389,
+            0.17856
+          ],
+          "mean_signed_skew": 0.133983,
+          "pct_negative_skew": 35.1621,
+          "median_abs_z_iid": 6.9526,
+          "excess_skew_var": 11.189074,
+          "theoretical_1_over_sqrt_n_ratio": 1.0
+        },
+        {
+          "horizon_days": 2,
+          "n_firms": 802,
+          "median_eff_blocks": 1664,
+          "median_abs_skew": 0.330954,
+          "median_abs_skew_ci95": [
+            0.296085,
+            0.362807
+          ],
+          "iqr_abs_skew": [
+            0.154444,
+            0.643675
+          ],
+          "trimmed_mean_abs_skew": 0.469903,
+          "median_signed_skew": 0.162562,
+          "median_signed_skew_ci95": [
+            0.136295,
+            0.193736
+          ],
+          "mean_signed_skew": 0.177567,
+          "pct_negative_skew": 32.793,
+          "median_abs_z_iid": 4.9505,
+          "excess_skew_var": 6.123127,
+          "theoretical_1_over_sqrt_n_ratio": 0.707107
+        },
+        {
+          "horizon_days": 4,
+          "n_firms": 802,
+          "median_eff_blocks": 832,
+          "median_abs_skew": 0.296736,
+          "median_abs_skew_ci95": [
+            0.267137,
+            0.33206
+          ],
+          "iqr_abs_skew": [
+            0.1259,
+            0.65003
+          ],
+          "trimmed_mean_abs_skew": 0.427154,
+          "median_signed_skew": 0.116062,
+          "median_signed_skew_ci95": [
+            0.091554,
+            0.142334
+          ],
+          "mean_signed_skew": 0.158291,
+          "pct_negative_skew": 38.1546,
+          "median_abs_z_iid": 3.0847,
+          "excess_skew_var": 3.61427,
+          "theoretical_1_over_sqrt_n_ratio": 0.5
+        },
+        {
+          "horizon_days": 8,
+          "n_firms": 802,
+          "median_eff_blocks": 416,
+          "median_abs_skew": 0.304624,
+          "median_abs_skew_ci95": [
+            0.268966,
+            0.3296
+          ],
+          "iqr_abs_skew": [
+            0.127476,
+            0.622059
+          ],
+          "trimmed_mean_abs_skew": 0.411785,
+          "median_signed_skew": 0.072462,
+          "median_signed_skew_ci95": [
+            0.045297,
+            0.102405
+          ],
+          "mean_signed_skew": 0.108746,
+          "pct_negative_skew": 41.8953,
+          "median_abs_z_iid": 2.1968,
+          "excess_skew_var": 1.994046,
+          "theoretical_1_over_sqrt_n_ratio": 0.353553
+        },
+        {
+          "horizon_days": 16,
+          "n_firms": 802,
+          "median_eff_blocks": 208,
+          "median_abs_skew": 0.316706,
+          "median_abs_skew_ci95": [
+            0.292373,
+            0.347259
+          ],
+          "iqr_abs_skew": [
+            0.137443,
+            0.619682
+          ],
+          "trimmed_mean_abs_skew": 0.409548,
+          "median_signed_skew": 0.046839,
+          "median_signed_skew_ci95": [
+            0.004065,
+            0.080984
+          ],
+          "mean_signed_skew": 0.055205,
+          "pct_negative_skew": 46.2594,
+          "median_abs_z_iid": 1.6562,
+          "excess_skew_var": 1.207303,
+          "theoretical_1_over_sqrt_n_ratio": 0.25
+        },
+        {
+          "horizon_days": 32,
+          "n_firms": 802,
+          "median_eff_blocks": 104,
+          "median_abs_skew": 0.327102,
+          "median_abs_skew_ci95": [
+            0.298809,
+            0.350957
+          ],
+          "iqr_abs_skew": [
+            0.155311,
+            0.605826
+          ],
+          "trimmed_mean_abs_skew": 0.404616,
+          "median_signed_skew": 0.007779,
+          "median_signed_skew_ci95": [
+            -0.019251,
+            0.034416
+          ],
+          "mean_signed_skew": 0.002086,
+          "pct_negative_skew": 48.7531,
+          "median_abs_z_iid": 1.1939,
+          "excess_skew_var": 0.720192,
+          "theoretical_1_over_sqrt_n_ratio": 0.176777
+        },
+        {
+          "horizon_days": 64,
+          "n_firms": 802,
+          "median_eff_blocks": 52,
+          "median_abs_skew": 0.367521,
+          "median_abs_skew_ci95": [
+            0.333727,
+            0.407155
+          ],
+          "iqr_abs_skew": [
+            0.161714,
+            0.710154
+          ],
+          "trimmed_mean_abs_skew": 0.475176,
+          "median_signed_skew": -0.031229,
+          "median_signed_skew_ci95": [
+            -0.070632,
+            0.005484
+          ],
+          "mean_signed_skew": -0.013929,
+          "pct_negative_skew": 52.2444,
+          "median_abs_z_iid": 0.9743,
+          "excess_skew_var": 0.555887,
+          "theoretical_1_over_sqrt_n_ratio": 0.125
+        },
+        {
+          "horizon_days": 128,
+          "n_firms": 702,
+          "median_eff_blocks": 27,
+          "median_abs_skew": 0.39558,
+          "median_abs_skew_ci95": [
+            0.365137,
+            0.44571
+          ],
+          "iqr_abs_skew": [
+            0.214322,
+            0.695282
+          ],
+          "trimmed_mean_abs_skew": 0.476279,
+          "median_signed_skew": -0.034631,
+          "median_signed_skew_ci95": [
+            -0.077792,
+            0.032063
+          ],
+          "mean_signed_skew": -0.026421,
+          "pct_negative_skew": 52.1368,
+          "median_abs_z_iid": 0.7758,
+          "excess_skew_var": 0.245707,
+          "theoretical_1_over_sqrt_n_ratio": 0.088388
+        }
+      ]
+    },
+    "turbulent": {
+      "n_cohort_firms": 1948,
+      "min_firm_days": 800,
+      "min_blocks": 10,
+      "overlap": false,
+      "return_kind": "log",
+      "log2_decay_slope_1_to_256d": 0.0557,
+      "theoretical_iid_slope": -0.5,
+      "log2_decay_intercept": -1.2519,
+      "log2_decay_r2": 0.479,
+      "horizons": [
+        {
+          "horizon_days": 1,
+          "n_firms": 1948,
+          "median_eff_blocks": 3426,
+          "median_abs_skew": 0.39734,
+          "median_abs_skew_ci95": [
+            0.377904,
+            0.420576
+          ],
+          "iqr_abs_skew": [
+            0.172053,
+            0.827152
+          ],
+          "trimmed_mean_abs_skew": 0.587669,
+          "median_signed_skew": -0.251294,
+          "median_signed_skew_ci95": [
+            -0.279921,
+            -0.224223
+          ],
+          "mean_signed_skew": -0.381923,
+          "pct_negative_skew": 71.2526,
+          "median_abs_z_iid": 8.4719,
+          "excess_skew_var": 5.42124,
+          "theoretical_1_over_sqrt_n_ratio": 1.0
+        },
+        {
+          "horizon_days": 2,
+          "n_firms": 1948,
+          "median_eff_blocks": 1713,
+          "median_abs_skew": 0.399028,
+          "median_abs_skew_ci95": [
+            0.373885,
+            0.423013
+          ],
+          "iqr_abs_skew": [
+            0.18857,
+            0.787686
+          ],
+          "trimmed_mean_abs_skew": 0.547709,
+          "median_signed_skew": -0.273297,
+          "median_signed_skew_ci95": [
+            -0.30096,
+            -0.24562
+          ],
+          "mean_signed_skew": -0.362288,
+          "pct_negative_skew": 72.0739,
+          "median_abs_z_iid": 5.9988,
+          "excess_skew_var": 3.104282,
+          "theoretical_1_over_sqrt_n_ratio": 0.707107
+        },
+        {
+          "horizon_days": 4,
+          "n_firms": 1948,
+          "median_eff_blocks": 856,
+          "median_abs_skew": 0.444456,
+          "median_abs_skew_ci95": [
+            0.419887,
+            0.465414
+          ],
+          "iqr_abs_skew": [
+            0.200041,
+            0.816963
+          ],
+          "trimmed_mean_abs_skew": 0.558796,
+          "median_signed_skew": -0.340562,
+          "median_signed_skew_ci95": [
+            -0.367618,
+            -0.317835
+          ],
+          "mean_signed_skew": -0.432944,
+          "pct_negative_skew": 77.7207,
+          "median_abs_z_iid": 4.5816,
+          "excess_skew_var": 1.928671,
+          "theoretical_1_over_sqrt_n_ratio": 0.5
+        },
+        {
+          "horizon_days": 8,
+          "n_firms": 1948,
+          "median_eff_blocks": 428,
+          "median_abs_skew": 0.558716,
+          "median_abs_skew_ci95": [
+            0.526934,
+            0.586072
+          ],
+          "iqr_abs_skew": [
+            0.262266,
+            1.010426
+          ],
+          "trimmed_mean_abs_skew": 0.68714,
+          "median_signed_skew": -0.475977,
+          "median_signed_skew_ci95": [
+            -0.512686,
+            -0.436984
+          ],
+          "mean_signed_skew": -0.616609,
+          "pct_negative_skew": 82.3922,
+          "median_abs_z_iid": 4.1824,
+          "excess_skew_var": 1.736505,
+          "theoretical_1_over_sqrt_n_ratio": 0.353553
+        },
+        {
+          "horizon_days": 16,
+          "n_firms": 1948,
+          "median_eff_blocks": 214,
+          "median_abs_skew": 0.531042,
+          "median_abs_skew_ci95": [
+            0.506466,
+            0.557237
+          ],
+          "iqr_abs_skew": [
+            0.250946,
+            0.987067
+          ],
+          "trimmed_mean_abs_skew": 0.674492,
+          "median_signed_skew": -0.471208,
+          "median_signed_skew_ci95": [
+            -0.501801,
+            -0.43494
+          ],
+          "mean_signed_skew": -0.602342,
+          "pct_negative_skew": 80.9035,
+          "median_abs_z_iid": 2.9495,
+          "excess_skew_var": 1.452709,
+          "theoretical_1_over_sqrt_n_ratio": 0.25
+        },
+        {
+          "horizon_days": 32,
+          "n_firms": 1948,
+          "median_eff_blocks": 107,
+          "median_abs_skew": 0.551247,
+          "median_abs_skew_ci95": [
+            0.528955,
+            0.577517
+          ],
+          "iqr_abs_skew": [
+            0.256585,
+            1.011661
+          ],
+          "trimmed_mean_abs_skew": 0.679579,
+          "median_signed_skew": -0.480906,
+          "median_signed_skew_ci95": [
+            -0.511216,
+            -0.445994
+          ],
+          "mean_signed_skew": -0.577028,
+          "pct_negative_skew": 78.5934,
+          "median_abs_z_iid": 2.1028,
+          "excess_skew_var": 1.098682,
+          "theoretical_1_over_sqrt_n_ratio": 0.176777
+        },
+        {
+          "horizon_days": 64,
+          "n_firms": 1948,
+          "median_eff_blocks": 53,
+          "median_abs_skew": 0.502316,
+          "median_abs_skew_ci95": [
+            0.47522,
+            0.524696
+          ],
+          "iqr_abs_skew": [
+            0.226318,
+            0.927797
+          ],
+          "trimmed_mean_abs_skew": 0.607388,
+          "median_signed_skew": -0.348526,
+          "median_signed_skew_ci95": [
+            -0.379475,
+            -0.312838
+          ],
+          "mean_signed_skew": -0.425044,
+          "pct_negative_skew": 72.1766,
+          "median_abs_z_iid": 1.3059,
+          "excess_skew_var": 0.678696,
+          "theoretical_1_over_sqrt_n_ratio": 0.125
+        },
+        {
+          "horizon_days": 128,
+          "n_firms": 1714,
+          "median_eff_blocks": 29,
+          "median_abs_skew": 0.492229,
+          "median_abs_skew_ci95": [
+            0.467014,
+            0.519429
+          ],
+          "iqr_abs_skew": [
+            0.218605,
+            0.843991
+          ],
+          "trimmed_mean_abs_skew": 0.560994,
+          "median_signed_skew": -0.268323,
+          "median_signed_skew_ci95": [
+            -0.317011,
+            -0.238457
+          ],
+          "mean_signed_skew": -0.308158,
+          "pct_negative_skew": 67.9113,
+          "median_abs_z_iid": 0.9543,
+          "excess_skew_var": 0.390055,
+          "theoretical_1_over_sqrt_n_ratio": 0.088388
+        }
+      ]
+    }
+  }
+}

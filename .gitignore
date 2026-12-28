@@ -1,2 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+data/oltp/*.sqlite*
+data/olap/
+*.parquet
+*.duckdb*
 *.csv
 *.mat
+assets/readme/source/*.finalize*.json
+assets/readme/source/*.delivery.json
+.archify/

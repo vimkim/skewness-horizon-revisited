@@ -40,10 +40,10 @@ Run `just --choose` to pick any workflow interactively (`just ingest` fetches th
 | End-to-end runtime | 140.5 min (120m prep + 20m load + 30s compute) | 10.36 s on `iusefedorabtw` (813.6x faster) |
 | Exact 2017 `is1` / `is4` proportion | 48.89% / 41.95% | 50.46% / 43.76% (at 256d code limit) |
 | Pure i.i.d. Normal under 2017 `is1` | Not tested | 6.20% (proves severe small-sample noise trap) |
-| Balanced cohort `|G1|` log2 slope (1d to 256d) | Not tested (theoretical i.i.d. = -0.50) | +0.0408 overlapping (+0.0575 non-overlapping) |
+| Balanced cohort $\lvert G_1 \rvert$ log2 slope (1d to 256d) | Not tested (theoretical i.i.d. = -0.50) | +0.0408 overlapping (+0.0575 non-overlapping) |
 | Simple return median skewness (1d to 512d) | Not tested | +0.3223 to +1.2074 (97.1% positive at 512d) |
 
-Two structural bugs in the 2017 study explain why the original proportion test appeared so noisy. First, halving sample size at each doubling horizon causes sample-skewness standard error to grow as $\sqrt{n}$ while the $1/\sqrt{n}$ signal shrinks, so even a pure i.i.d. normal process passes `is1` only 6.20% of the time. Second, `main.m` set `IHlimit = 10` with `NaN(1, IHlimit-1)` and `plot(2:length+1, ...)`, capping the actual horizon at 256 trading days while mislabeling it as 1024 days in `main.pdf`. Even after fixing both issues on a balanced 1,535-firm cohort, real U.S. stock log returns still reject $1/\sqrt{n}$ decay (peaking at `|G1| = 0.5555` around 16 to 32 days) in both calm and turbulent market regimes.
+Two structural bugs in the 2017 study explain why the original proportion test appeared so noisy. First, halving sample size at each doubling horizon causes sample-skewness standard error to grow as $\sqrt{n}$ while the $1/\sqrt{n}$ signal shrinks, so even a pure i.i.d. normal process passes `is1` only 6.20% of the time. Second, `main.m` set `IHlimit = 10` with `NaN(1, IHlimit-1)` and `plot(2:length+1, ...)`, capping the actual horizon at 256 trading days while mislabeling it as 1024 days in `main.pdf`. Even after fixing both issues on a balanced 1,535-firm cohort, real U.S. stock log returns still reject $1/\sqrt{n}$ decay (peaking at $\lvert G_1 \rvert = 0.5555$ around 16 to 32 days) in both calm and turbulent market regimes.
 
 <p align="center">
   <img src="./reports/figures/fig2_sampling_noise_trap.png" width="49%" alt="2017 vs 2026 vs Monte Carlo i.i.d. sampling noise trap comparison">

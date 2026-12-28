@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "skewness-horizon OLTP/OLAP Pipeline",
+    "locale": "en",
+    "output": "how-it-works.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/vimkim/skewnessInvestmentHorizon",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "7d35e9b6d91955a5155f98e2a0a91b2098fdda9f"
+    }
+  },
+  "stages": [
+    { "label": "Sources" },
+    { "label": "Ingest" },
+    { "label": "Store" },
+    { "label": "Analyze" },
+    { "label": "Outputs" }
+  ],
+  "nodes": [
+    {
+      "id": "nasdaq_dir",
+      "type": "external",
+      "label": "NASDAQ SymDir",
+      "sublabel": "US common stocks",
+      "stage": 0,
+      "tag": "HTTPS",
+      "sources": [{ "path": "src/skewness_horizon/ingest.py", "line": 32 }]
+    },
+    {
+      "id": "yfinance_api",
+      "type": "external",
+      "label": "Yahoo Finance",
+      "sublabel": "adjusted daily OHLCV",
+      "stage": 0,
+      "tag": "yfinance",
+      "sources": [{ "path": "src/skewness_horizon/ingest.py", "line": 200 }]
+    },
+    {
+      "id": "archive_2017",
+      "type": "security",
+      "label": "2017 Archive",
+      "sublabel": "read-only snapshot",
+      "stage": 0,
+      "tag": "SHA-256",
+      "sources": [{ "path": "utils/verify-archive.py", "line": 16 }]
+    },
+    {
+      "id": "ingest_cli",
+      "type": "backend",
+      "label": "Batch Ingestor",
+      "sublabel": "filter & retry",
+      "stage": 1,
+      "tag": "uv",
+      "sources": [{ "path": "src/skewness_horizon/ingest.py", "line": 251 }]
+    },
+    {
+      "id": "sqlite_oltp",
+      "type": "database",
+      "label": "SQLite OLTP",
+      "sublabel": "catalog & run ledger",
+      "stage": 2,
+      "tag": "WAL",
+      "sources": [{ "path": "src/skewness_horizon/oltp.py", "line": 168 }]
+    },
+    {
+      "id": "parquet_duckdb",
+      "type": "database",
+      "label": "Parquet + DuckDB",
+      "sublabel": "returns & regimes",
+      "stage": 2,
+      "tag": "OLAP",
+      "sources": [{ "path": "src/skewness_horizon/olap.py", "line": 28 }]
+    },
+    {
+      "id": "stats_engine",
+      "type": "backend",
+      "label": "Stats Engine",
+      "sublabel": "2017 vs Monte Carlo",
+      "stage": 3,
+      "tag": "NumPy",
+      "sources": [{ "path": "src/skewness_horizon/stats.py", "line": 130 }]
+    },
+    {
+      "id": "reports_figs",
+      "type": "frontend",
+      "label": "Reports & Plots",
+      "sublabel": "JSON, MD, 4 PNGs",
+      "stage": 4,
+      "tag": "reports/",
+      "sources": [{ "path": "src/skewness_horizon/plots.py", "line": 358 }]
+    }
+  ],
+  "flows": [
+    {
+      "id": "flow_universe",
+      "from": "nasdaq_dir",
+      "to": "ingest_cli",
+      "label": "common tickers",
+      "variant": "default",
+      "citations": [{ "path": "src/skewness_horizon/ingest.py", "line": 147 }]
+    },
+    {
+      "id": "flow_ohlcv",
+      "from": "yfinance_api",
+      "to": "ingest_cli",
+      "label": "daily adj_close",
+      "variant": "emphasis",
+      "citations": [{ "path": "src/skewness_horizon/ingest.py", "line": 200 }]
+    },
+    {
+      "id": "flow_oltp_ledger",
+      "from": "ingest_cli",
+      "to": "sqlite_oltp",
+      "label": "batch status",
+      "variant": "default",
+      "citations": [{ "path": "src/skewness_horizon/oltp.py", "line": 168 }]
+    },
+    {
+      "id": "flow_parquet_shards",
+      "from": "ingest_cli",
+      "to": "parquet_duckdb",
+      "label": "ZSTD Parquet",
+      "variant": "emphasis",
+      "citations": [{ "path": "src/skewness_horizon/ingest.py", "line": 223 }]
+    },
+    {
+      "id": "flow_arrow_returns",
+      "from": "parquet_duckdb",
+      "to": "stats_engine",
+      "label": "Arrow returns",
+      "variant": "emphasis",
+      "citations": [{ "path": "src/skewness_horizon/olap.py", "line": 171 }]
+    },
+    {
+      "id": "flow_exp_metrics",
+      "from": "stats_engine",
+      "to": "sqlite_oltp",
+      "label": "run metrics",
+      "variant": "dashed",
+      "citations": [{ "path": "src/skewness_horizon/oltp.py", "line": 252 }]
+    },
+    {
+      "id": "flow_verify_archive",
+      "from": "archive_2017",
+      "to": "stats_engine",
+      "label": "2017 baseline",
+      "variant": "security",
+      "citations": [{ "path": "archived-2017-mcgill/main.m", "line": 97 }]
+    },
+    {
+      "id": "flow_render_outputs",
+      "from": "stats_engine",
+      "to": "reports_figs",
+      "label": "results & PNGs",
+      "variant": "emphasis",
+      "citations": [{ "path": "src/skewness_horizon/olap.py", "line": 457 }]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "OLTP vs OLAP Split",
+      "items": [
+        "SQLite tracks ticker metadata, resumable ingest attempts, and experiment runs",
+        "DuckDB computes LAG returns, 21-day volatility regimes, and multi-horizon SQL over ZSTD Parquet"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Immutable 2017 Archive",
+      "items": [
+        "archived-2017-mcgill holds the untouched 2017 McGill PDF, MATLAB scripts, and original plots",
+        "just verify-archive validates SHA256SUMS, Icon\\r, and git tag archive-2017-original"
+      ]
+    }
+  ]
+}

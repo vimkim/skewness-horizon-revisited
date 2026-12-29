@@ -5,19 +5,19 @@
   <rect x="1" y="1" width="1198" height="318" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
   <rect x="48" y="48" width="4" height="224" rx="2" fill="#2dd4bf"/>
 
-  <text x="72" y="76" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="18" font-weight="600" fill="#2dd4bf" letter-spacing="0.5">MCGILL FINE 547 (2017) -&gt; 2026 REVALIDATION</text>
-  <text x="72" y="136" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="44" font-weight="700" fill="#f0f6fc">skewness-horizon</text>
-  <text x="72" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" fill="#c9d1d9">US stock return skewness across investment horizons</text>
-  <text x="72" y="208" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" fill="#c9d1d9">with an immutable 2017 archive and SQLite + DuckDB.</text>
+  <text x="72" y="76" font-family="ui-monospace, 'Cascadia Mono', 'Cascadia Code', Consolas, 'SF Mono', SFMono-Regular, Menlo, 'Liberation Mono', 'DejaVu Sans Mono', 'Malgun Gothic', monospace" font-size="18" font-weight="600" fill="#2dd4bf" letter-spacing="0.5">MCGILL FINE 547 (2017) -&gt; 2026 REVALIDATION</text>
+  <text x="72" y="136" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', 'Noto Sans', 'Liberation Sans', 'Malgun Gothic', sans-serif" font-size="44" font-weight="700" fill="#f0f6fc">skewness-horizon</text>
+  <text x="72" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', 'Noto Sans', 'Liberation Sans', 'Malgun Gothic', sans-serif" font-size="21" fill="#c9d1d9">US stock return skewness across investment horizons</text>
+  <text x="72" y="208" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', 'Noto Sans', 'Liberation Sans', 'Malgun Gothic', sans-serif" font-size="21" fill="#c9d1d9">with an immutable 2017 archive and SQLite + DuckDB.</text>
 
   <rect x="72" y="236" width="236" height="36" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
-  <text x="88" y="260" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="18" fill="#f0f6fc">$ just --choose</text>
+  <text x="88" y="260" font-family="ui-monospace, 'Cascadia Mono', 'Cascadia Code', Consolas, 'SF Mono', SFMono-Regular, Menlo, 'Liberation Mono', 'DejaVu Sans Mono', 'Malgun Gothic', monospace" font-size="18" fill="#f0f6fc">$ just --choose</text>
 
   <rect x="324" y="236" width="318" height="36" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
-  <text x="340" y="260" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="18" fill="#8b949e">archived-2017-mcgill [ro]</text>
+  <text x="340" y="260" font-family="ui-monospace, 'Cascadia Mono', 'Cascadia Code', Consolas, 'SF Mono', SFMono-Regular, Menlo, 'Liberation Mono', 'DejaVu Sans Mono', 'Malgun Gothic', monospace" font-size="18" fill="#8b949e">archived-2017-mcgill [ro]</text>
 
   <rect x="680" y="40" width="472" height="240" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
-  <text x="704" y="74" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="18" font-weight="600" fill="#f0f6fc">Eriksson 1/sqrt(n) vs Noise</text>
+  <text x="704" y="74" font-family="ui-monospace, 'Cascadia Mono', 'Cascadia Code', Consolas, 'SF Mono', SFMono-Regular, Menlo, 'Liberation Mono', 'DejaVu Sans Mono', 'Malgun Gothic', monospace" font-size="18" font-weight="600" fill="#f0f6fc">Eriksson 1/sqrt(n) vs Noise</text>
 
   <line x1="712" y1="186" x2="1124" y2="186" stroke="#30363d" stroke-width="1"/>
   <line x1="712" y1="96" x2="712" y2="196" stroke="#30363d" stroke-width="1"/>
@@ -31,10 +31,10 @@
 
   <polyline fill="none" stroke="#f85149" stroke-width="2" stroke-dasharray="6 5" points="724,168 774,166 824,162 874,154 924,146 974,136 1024,126 1074,116 1114,108"/>
 
-  <text x="896" y="102" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="18" fill="#f85149">SE ~ sqrt(n)</text>
-  <text x="794" y="122" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="18" fill="#2dd4bf">signal</text>
+  <text x="896" y="102" font-family="ui-monospace, 'Cascadia Mono', 'Cascadia Code', Consolas, 'SF Mono', SFMono-Regular, Menlo, 'Liberation Mono', 'DejaVu Sans Mono', 'Malgun Gothic', monospace" font-size="18" fill="#f85149">SE ~ sqrt(n)</text>
+  <text x="794" y="122" font-family="ui-monospace, 'Cascadia Mono', 'Cascadia Code', Consolas, 'SF Mono', SFMono-Regular, Menlo, 'Liberation Mono', 'DejaVu Sans Mono', 'Malgun Gothic', monospace" font-size="18" fill="#2dd4bf">signal</text>
 
   <line x1="704" y1="210" x2="1128" y2="210" stroke="#30363d" stroke-width="1"/>
-  <text x="704" y="238" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="18" fill="#c9d1d9">2017: MATLAB  140.5m</text>
-  <text x="704" y="264" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="18" font-weight="600" fill="#2dd4bf">2026: DuckDB + SQLite</text>
+  <text x="704" y="238" font-family="ui-monospace, 'Cascadia Mono', 'Cascadia Code', Consolas, 'SF Mono', SFMono-Regular, Menlo, 'Liberation Mono', 'DejaVu Sans Mono', 'Malgun Gothic', monospace" font-size="18" fill="#c9d1d9">2017: MATLAB  140.5m</text>
+  <text x="704" y="264" font-family="ui-monospace, 'Cascadia Mono', 'Cascadia Code', Consolas, 'SF Mono', SFMono-Regular, Menlo, 'Liberation Mono', 'DejaVu Sans Mono', 'Malgun Gothic', monospace" font-size="18" font-weight="600" fill="#2dd4bf">2026: DuckDB + SQLite</text>
 </svg>
